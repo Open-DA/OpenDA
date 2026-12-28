@@ -1,0 +1,113 @@
+% !TeX program = xelatex
+% UTF-8，XeLaTeX 单文件。图形均为 TikZ。
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=17.5mm,right=17.5mm,top=16mm,bottom=19mm,footskip=10mm]{geometry}
+\usepackage{xeCJK,amsmath,amssymb,tikz,array}
+\IfFontExistsTF{SimSun}{\setCJKmainfont[BoldFont=SimHei]{SimSun}\setCJKsansfont{SimHei}}{\setCJKmainfont[BoldFont=FandolHei-Regular.otf]{FandolSong-Regular.otf}\setCJKsansfont{FandolHei-Regular.otf}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\linespread{1.19}
+% 将题干与对应图表留在一起，按剩余空间自动换页。
+\raggedbottom
+\newenvironment{questionblock}{\par\medskip\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{3pt}}{\par\end{minipage}\par}
+\newcommand{\blank}[1]{\underline{\hspace{#1cm}}}
+\newcommand{\yn}[2]{\par #1.\quad #2\hfill（\hspace{1.1cm}）}
+\newcommand{\q}[1]{\par\hangindent=2.1em （#1）}
+\newcommand{\pt}[1]{\mbox{\normalfont\normalsize\xeCJKsetup{CJKecglue={}}（#1分）}}
+\newcommand{\ns}{\,\mathrm{ns}}
+\newcommand{\koh}{\,\mathrm{k}\Omega}
+\newcommand{\uf}{\,\mu\mathrm F}
+\newcommand{\dotat}[1]{\fill #1 circle(1.35pt);}
+\newcommand{\fig}[1]{\par\smallskip\centerline{#1}\par\smallskip}
+\tikzset{wire/.style={line width=.65pt,>=latex,inner sep=2pt},block/.style={draw=black,line width=.78pt,minimum height=9mm,minimum width=16mm,align=center,font=\bfseries}}
+\pagestyle{plain} % 无页眉，页脚仅居中页码
+\newcommand{\note}[1]{\par{\small\textbf{校注}\quad #1\par}}
+\newcommand{\circnum}[1]{\tikz[baseline=-.55ex]\node[draw,circle,inner sep=1pt,font=\small]{#1};}
+\begin{document}
+\setlength{\parskip}{3pt}\linespread{1.12}\selectfont
+\centerline{\bfseries\LARGE 2021-A}
+\centerline{期末回忆残卷\qquad\qquad 来源：电机系云盘\qquad\qquad 整理人：$\Delta$}
+\centerline{\textbf{严禁直接拿本卷原题或截图向老师提问。}请用自己的话描述疑问。}
+\par\medskip\textbf{二、填空}\quad\pt{22}
+\q{1}扫描 $3\times5$ 矩阵键盘需要 \blank{1.5} 位二进制码，识别后至少用 \blank{1.5} 位二进制码为按键编号。
+\q{2}某 ROM 芯片有 8 条地址线、8 条数据 I/O 线，存储容量为 \blank{2} bits。
+\par\quad 用 8 片该芯片仅作位扩展，系统有 \blank{1.8} 个字，每字 \blank{1.5} 位。
+\par\quad 用 8 片该芯片仅作字扩展，系统有 \blank{1.8} 个字，每字 \blank{1.5} 位。
+\par\quad 若构成字长为 16 位、总容量为 $16\,\mathrm{Mbit}$ 的存储系统，需要 \blank{1.6} 片该芯片，系统有 \blank{1.4} 条地址线，还需配用 \blank{3.1} 译码器。
+\q{3}分别判断下列计数器在 $M=0$ 和 $M=1$ 时是几进制计数器。
+\par\smallskip
+{\renewcommand{\arraystretch}{1.5}\setlength{\tabcolsep}{4pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lp{9.25cm}cc@{}}
+\hline
+芯片 & 回忆稿记录的接线 & $M=0$ & $M=1$\\\hline
+74HC160 & $D_3D_2D_1D_0=0000$。$M,Q_1,Q_3$ 经三输入与非门接 $R_D'$。 &\blank{1.3}&\blank{1.3}\\
+74HC161 & $D_2=M$，$D_0=D_1=D_3=M'$。进位端 $C$ 经反相器接置数端。 &\blank{1.3}&\blank{1.3}\\
+74HC191 & $D_3D_2D_1D_0=0011$。$M$ 接 $\mathrm{U}'/\mathrm{D}$ 端，$Q_3,Q_1$ 经或门接异步置数端。 &\blank{1.3}&\blank{1.3}\\\hline
+\end{tabular*}\par}
+\par\medskip\textbf{四、}分析下图所示组合电路的流水线设计。\quad\pt{20}
+\note{原题改动过模块编号和延迟的排列。下图按回忆稿所附示意图重绘，延迟单位为 ns。}
+\newcommand{\flow}{\fig{\begin{tikzpicture}[wire,x=3.32cm,y=1.78cm]
+\foreach \i/\x/\y/\t in {A/0/2/20,B/1/2/20,C/2/2/20,D/3/2/20,E/0/1/20,F/1/1/20,G/2/1/20,H/3/1/30,I/1/0/50,J/2/0/30,K/3/0/30}{
+\node[block] (\i) at (\x,\y){\i\enspace\t};}
+\foreach \a/\b in {A/B,B/C,C/D,A/E,B/F,C/G,D/H,E/F,F/G,H/G,F/I,G/J,H/K,I/J,J/K}{\draw[->](\a)--(\b);}
+\draw[->](-.72,2)node[left]{In1}--(A);
+\draw[->](E.south)--(0,.08)--([yshift=1.424mm]I.west);
+\draw[->](-.72,-.08)node[left]{In2}--([yshift=-1.424mm]I.west);
+\foreach \a in {D,H,K}{\draw[->](\a.east)--++(.52,0);}
+\end{tikzpicture}}}
+\flow
+\q{1}未进行流水线设计时，延迟为 \blank{2.2} ns，吞吐率为 \blank{2.2} $\mathrm{ns}^{-1}$。
+\q{2}限制最大吞吐率的瓶颈模块为 \blank{1.8}。
+\q{3}画出获得\textbf{最大吞吐率}的流水线。共 \blank{1.2} 级，延迟为 \blank{1.8} ns，吞吐率为 \blank{1.8} $\mathrm{ns}^{-1}$。
+\par\medskip\q{4}若要求吞吐率不低于 $1/100\,\mathrm{ns}^{-1}$，画出流水线。所用触发器为 \blank{1.6} 个，延迟为 \blank{1.6} ns。
+\flow
+\newpage
+\textbf{五、}用 $10\times10$ 的发光二极管点阵轮流显示字符。各发光二极管采用共阴极接法，每个点由一个信号控制，高电平点亮，低电平熄灭。
+\par 模块 B 由 $F_1$ 控制，产生 $1\,\mathrm{Hz}$ 或 $0.5\,\mathrm{Hz}$ 的方波。模块 A 根据方波产生地址信号，与 $F_0$ 共同组成模块 C 的地址。
+\fig{\begin{tikzpicture}[wire]
+\node[block] (b) at (0,0){B};\node[block] (a) at (4.25,0){A};\node[block] (c) at (8.6,0){C};
+\node[block,minimum width=26mm] (d) at (13,0){$10\times10$ 点阵};
+\draw[->] (-2,0)node[left]{$F_1$}--(b);
+\draw[->] (b)--node[above]{方波}(a);
+\draw[->] (a)--node[above]{地址信号}(c);
+\draw[->] (c)--node[above]{点阵数据}(d);
+\draw[->] (8.6,-1.05)node[left]{$F_0$}--(c);
+\end{tikzpicture}}
+\par $F_0=0$ 时显示“清华欢迎你”和笑脸，$F_0=1$ 时显示“DA 六十周年”和爱心。每组按 6 个字位计。
+\q{1}A、B、C 各由什么组成？用简短的器件或电路名称填写，每个模块可填多个名称。
+\par\medskip\quad A \blank{4.3}\qquad B \blank{4.3}\qquad C \blank{4.3}
+\q{2}C 的最小存储容量为 \blank{3} bits。
+\par\bigskip\textbf{六、}分析下图所示电路。
+\fig{\begin{tikzpicture}[wire,font=\small]
+\foreach \x/\y/\name in {0/0/U1A,10.6/0.24/U3A}{
+\begin{scope}[shift={(\x,\y)}]
+\draw (0,-.48)--(.69,-.48)arc(-90:90:.48)--(0,.48)--cycle (1.28,0)circle(.11);
+\node[above] at (.6,.48){\name};
+\end{scope}}
+\draw (-1.52,-.24)node[left]{5}--(0,-.24) (1.39,0)--(4.08,0)
+(4.08,-.51)--(5.14,0)--(4.08,.51)--cycle (5.25,0)circle(.11)
+(5.36,0)--(6.62,0)--(6.77,.2)--(7.07,-.2)--(7.37,.2)--(7.67,-.2)--(7.97,.2)--(8.12,0)--(10.6,0);
+\node[above] at (4.53,.51){U2A};
+\draw (11.99,.24)--(13.32,.24)node[right]{4}
+(12.75,.24)--(12.75,2.08)--(-.84,2.08)|-(0,.24)
+(2.54,0)--(2.54,1.38)--(9.92,1.38)|-(10.6,.48);
+\draw (8.9,0)--(8.9,-.71) (8.57,-.71)--(9.23,-.71) (8.57,-.9)--(9.23,-.9) (8.9,-.9)--(8.9,-1.54)
+(8.57,-1.54)--(9.23,-1.54) (8.69,-1.65)--(9.11,-1.65) (8.8,-1.76)--(9,-1.76);
+\foreach \x/\y in {2.54/0,8.9/0,12.75/.24}{\dotat{(\x,\y)}}
+\node[above right] at (2.54,0){1};\node[above] at (6.02,0){2};\node[above] at (8.9,0){3};
+\node[above] at (7.37,.26){$R_1$};\node[below] at (7.37,-.25){$5\koh$};
+\node[right] at (9.29,-.8){$C_1=0.04\uf$};
+\end{tikzpicture}}
+\q{1}这是什么电路？\quad\blank{4.5}
+\q{2}电路处于稳态时，$V_{C1}=$ \blank{2}，$V_o=$ \blank{2}，$V_2=$ \blank{2}。
+\q{3}画出节点 1、3、4 的电压波形，计算一次窄脉冲触发后的输出脉冲宽度。
+\fig{\begin{tikzpicture}[wire,font=\small]
+\foreach \y/\i in {3.8/1,1.9/3,0/4}{
+\draw[->] (0,\y)--++(0,1.55)node[left]{$V_{\i}$};
+\draw[->] (0,\y)--++(10.4,0)node[right]{$t$};}
+\node[anchor=west] at (11.15,2.95){脉冲宽度};\node[anchor=west] at (11.15,1.94){$t_w=$ \blank{2.75}};
+\end{tikzpicture}}
+\par\bigskip
+\textbf{七、}设计一个实时判断输入的二进制数是否为 5 的倍数的电路。先输入高位。输入的数为 5 的倍数时 LED 灯亮，否则 LED 灯灭。初始状态 LED 灯亮。
+\par 采用 Moore 型状态机，要求\textbf{状态数最少}。
+\end{document}
