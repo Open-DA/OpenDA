@@ -1,0 +1,147 @@
+% !TeX program = xelatex
+% UTF-8 / XeLaTeX
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=17.5mm,right=17.5mm,top=16mm,bottom=19mm,footskip=10mm]{geometry}
+\usepackage{xeCJK,amsmath,amssymb,tikz,array}
+\IfFontExistsTF{SimSun}{\setCJKmainfont[BoldFont=SimHei]{SimSun}\setCJKsansfont{SimHei}}{\setCJKmainfont[BoldFont=FandolHei-Regular.otf]{FandolSong-Regular.otf}\setCJKsansfont{FandolHei-Regular.otf}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\linespread{1.19}
+
+\raggedbottom
+\newenvironment{questionblock}{\par\medskip\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{3pt}}{\par\end{minipage}\par}
+\newcommand{\blank}[1]{\underline{\hspace{#1cm}}}
+\newcommand{\yn}[2]{\par #1.\quad #2\hfill（\hspace{1.1cm}）}
+\newcommand{\q}[1]{\par\hangindent=2.1em （#1）}
+\newcommand{\pt}[1]{\mbox{\normalfont\normalsize\xeCJKsetup{CJKecglue={}}（#1分）}}
+\newcommand{\ns}{\,\mathrm{ns}}
+
+
+
+\newcommand{\fig}[1]{\par\smallskip\centerline{#1}\par\smallskip}
+\tikzset{wire/.style={line width=.65pt,>=latex,inner sep=2pt},block/.style={draw=black,line width=.78pt,minimum height=9mm,minimum width=16mm,align=center,font=\bfseries}}
+\pagestyle{plain} % 无页眉，页脚仅居中页码
+\newcommand{\partq}[3]{\par\medskip\textbf{#1、}#2\pt{#3}\par}
+\newcommand{\subq}[2]{\par #1.\,\pt{#2}}
+\newcommand{\gap}{（\hspace{1.5cm}）}
+\newcommand{\room}{\par\vfill}
+\newcommand{\km}[5]{\fig{\begin{tikzpicture}[x=1.47cm,y=-.78cm,font=\small]
+\draw (0,0) grid[xstep=1.47cm,ystep=.78cm] (#1,4);
+\draw (-1.2,0)--(0,0)--(0,-1.1) (-1.2,-1.1)--(0,0);
+\node at (-.91,-.29){$#2$};\node at (-.34,-.83){$#3$};
+\foreach \s [count=\i] in {#4}\node at (-.4,\i-.5){\s};
+\foreach \s [count=\i] in {#5}\node at (\i-.5,-.36){\s};
+\end{tikzpicture}}}
+\newcommand{\graycode}[2]{\fig{\renewcommand{\arraystretch}{1.65}\begin{tabular}{|*{8}{>{\centering\arraybackslash}p{1.52cm}|}}\hline #1&&&&&&&#2\\\hline\end{tabular}}}
+\newcommand{\inv}[2]{\draw (#1,#2)++(0,.36)--++(.7,-.36)--++(-.7,-.36)--cycle (#1,#2)++(.8,0)circle(.1);}
+\newcommand{\res}[2]{\draw (#1,#2)--++(.12,0)--++(.1,.15)--++(.2,-.3)--++(.2,.3)--++(.2,-.3)--++(.1,.15)--++(.12,0);}
+\newcommand{\gnd}[2]{\draw[line width=1.5pt] (#1,#2)++(-.19,0)--++(.38,0);}
+\newcommand{\mix}{\fig{\begin{tikzpicture}[wire,font=\small]
+\draw (0,-2.3)--(0,0)--(.7,0) (1.74,0)--(2.3,0) (3.2,0)--(4,0) (5.04,0)--(8.45,0)
+(5.75,-2.3)--(5.75,-.22)--(8.5,-.22) (6.95,-2.3)--(6.95,-1.75) (6.95,-.71)--(6.95,-.44)--(8.45,-.44);
+\res{.7}{0}\inv{2.3}{0}\res{4}{0}
+\begin{scope}[shift={(6.95,-1.75)},rotate=90]\res00\end{scope}
+\foreach \x in {0,5.75}{\node[draw,circle,fill=white,inner sep=1.5pt] at (\x,-1.42){$\sim$};\gnd{\x}{-2.3}}
+\gnd{6.95}{-2.3}
+\draw (8.12,.27) .. controls (8.48,-.22) .. (8.12,-.71)
+(8.3,.27) .. controls (8.66,-.22) .. (8.3,-.71) .. controls (9,-.71) .. (9.38,-.22) .. controls (9,.27) .. cycle
+(9.38,-.22)--(10.5,-.22);
+\foreach \x/\y/\lab/\pos in {0/0/I1/left,3.4/0/O1/below,6/0/I21/above,5.75/-.22/I22/below left,6.95/-.44/I23/below right,10.5/-.22/O2/above}
+\fill (\x,\y)circle(1.2pt)node[\pos]{$V_{\lab}$};
+\foreach \x/\lab in {1.2/R_1,2.6/G_1,4.5/R_2,8.8/G_2}\node at (\x,.6){$\lab$};
+\node at (7.47,-1.28){$R_3$};
+\end{tikzpicture}}}
+\newcommand{\mos}{\fig{\begin{tikzpicture}[wire,font=\small]
+\foreach \x/\lab in {0/PMOS,5/NMOS}{\begin{scope}[shift={(\x,0)}]
+\node at (-2.29,0){\lab};
+\draw (-1,0)node[left]{$G$}--(-.49,0) (-.27,-.43)--(-.27,.43) (-.16,-.49)--(-.16,.49)
+(0,.85)node[above]{$D$}--(0,.38)--(-.16,.38) (0,-.85)node[below]{$S$}--(0,-.38)--(-.16,-.38);
+\ifnum\x=0\draw (-.38,0)circle(.11);\else\draw (-.49,0)--(-.27,0);\fi
+\end{scope}}
+\end{tikzpicture}}}
+\usepackage{pdfpages}
+\begin{document}
+\centerline{\bfseries\LARGE 2022秋-2}
+\centerline{数字电子技术基础期中小测\qquad 2022 年 11 月 2 日\qquad 整理人：$\Delta$}
+\centerline{\textbf{严禁直接拿本卷原题或截图向老师提问。}请用自己的话描述疑问。}
+\partq{一}{逻辑式的表达与化简}{20}
+\subq16 $Y=A'B+BCD+ABD+A'C'+AC'D'+A'CD'+B'CD'$
+\q1\pt3 请将上式化简成最简与或式。
+\room
+\q2\pt3 将化简后的结果表达成适合或非门（不限制输入个数）实现的表达式。
+\room
+\subq{2}{8} $\begin{cases}Y(ABCD)=A'B'D'+AB'CD'\\\text{约束条件：}B'D+AB'C'=0\end{cases}$
+\q1\pt{2}填写下面的卡诺图，表述上述逻辑关系。
+\km4{AB}{CD}{00,10,11,01}{11,01,00,10}
+\q2\pt{4}将该逻辑函数表达成最小项之和（请整理成编号）、最大项之积（请整理成编号）。
+\room
+\q3\pt{2}在上图中对该逻辑函数进行画圈化简，得最简与或式。
+\room
+\subq{3}{6} 填写下面的卡诺图，并化简。
+\fig{$Y(ABCDE)=\displaystyle\prod M(0,1,2,7,8,9,10,15,16,17,18,23,24,25,26,31)$}
+
+\km8{DE}{ABC}{11,10,00,01}{000,010,011,001,101,111,110,100}
+在上图中对该逻辑函数进行画圈化简，得最简与或式。
+\room\newpage
+\setlength{\parskip}{10pt}
+\partq{二}{判断}{10}
+\yn{1}{数字电子电路离散使用了电压信号，因此在其工作时电压信号不再连续。}
+\yn{2}{反相器的电压传输特性曲线很好地表达交流噪声容限特性。}
+\yn{3}{外加电场方向与 PN 结内部空间电荷区电场方向相同时，PN 结内载流子以漂移运动为主。}
+\yn{4}{TTL 或非门和 TTL 与非门的输出特性完全相同。}
+\yn{5}{在其他条件不变的情况下，CMOS 门电路所带的负载门越多，允许的最高工作频率越低。}
+\yn{6}{第 6 版 85 页图 3.3.29 中的 CMOS 或非门在输出低电平时，$T_2$ 和 $T_4$ 管都处于导通状态。}
+\yn{7}{第 6 版 105 页图 3.4.9 中的 TTL 反相器在输出高电平时，$T_1$ 管的集电结处于正向导通状态。}
+\yn{8}{第 6 版 117 页图 3.4.30 中的 TTL 与或非门在输入端 $A$ 为低电平时，$T_1$ 管一定处于饱和导通状态。}
+\yn{9}{第 6 版 118 页图 3.4.31 中的 TTL 异或门在输出低电平时，$T_7$ 管一定处于截止状态。}
+\yn{10}{用 CMOS 工艺的 3 输入与非门实现 $Y=(AB)'$，多余的输入端可以悬空或接高电平处理。}
+\partq{三}{填空}{46}
+\subq14 若用二进制补码表示 $-61$，至少需要\gap 位，扩展成 10 位为（\hspace{4cm}）。
+\subq24 请按格雷码的规则补全下面的 3 位二进制编码。
+\graycode{111}{101}
+\subq32 请将二进制补码 $10111101.101$ 表示为等值的 8 进制数（\hspace{3cm}）。
+\subq42 将 $-115.75$ 用二进制补码（合适位数）表示为（\hspace{4cm}）。
+\subq56 根据天津机动车牌号编码方式如津 XXYY（其中 X 可以是阿拉伯数字或大写英文字母，不包括 O、I，Y 是阿拉伯数字），则天津机动车保有量的理论上限是\gap 辆。若将车牌号直接转换成 2 进制代码进行存储和查询，一个机动车的车牌号 XXYY 至少需要\gap 位 2 进制代码。若希望在现有编码机制上，通过增加编码来直接区分动力是汽油、柴油、天然气、电动、混合动力，至少需要增加\gap 位 2 进制代码。
+\newpage
+\subq62 4 输入变量的逻辑函数能实现的逻辑功能共有\gap 种。
+\subq72 当 PMOS 管的栅极电位\gap 衬底电位，形成足够大的垂直电场，将衬底中的\gap 吸引到衬底表面形成沟道，才能使得漏、源之间导通。
+\subq82 若希望 PNP 三极管工作在电流放大区，需要外加电压，使得发射结\gap，集电结\gap。
+\subq92 在第 3 章中，具有\gap 结构的门可以在输出时改变对高电平的定义值，具有\gap 结构的门可以在总线连接中使用。
+\subq{10}2 参见教材 156 页图 4.4.4（a），内部每个门电路的 $t_{PD}=15\ns$，$t_{CD}=7\ns$，则封装后，图 4.4.4（b）的 $T_{PD}\leq$ \gap，$T_{CD}\geq$ \gap。
+\subq{11}2 现在有两种工艺实现的反相器 A 和反相器 B，在相同的工作电压下，两者的电压传输特性基本一致。动态特性中，若 A 的传输延迟时间 $t_{PD}$ 较长，则 A 的交流噪声容限\gap B 的交流噪声容限。
+\medskip
+\subq{12}{16} 图中所示电路，下表中的每一行都是在电路稳定情况时的一种情况。CMOS 工艺的门电路特性参见教材 3.3.2～3.3.4，TTL 工艺的门电路特性参见教材 3.4.2～3.4.5。
+\mix
+请根据每行表格中所提供的数据，将表格填写完整。
+\fig{\renewcommand{\arraystretch}{2.35}\setlength{\tabcolsep}{5pt}
+\begin{tabular}{|*{12}{c|}}\hline
+电源 &$G_1$&$G_2$&$V_{I1}$&$R_1$&$V_{O1}$&$R_2$&$V_{I21}$&$V_{I22}$&$R_3$&$V_{I23}$&$V_{O2}$\\
+(V)&&&(V)&($\Omega$)&(V)&($\Omega$)&(V)&(V)&($\Omega$)&(V)&(V)\\\hline
+10&CMOS&CMOS&3&200&&200&&0&100k&&\\\hline
+4.5&CMOS&CMOS&3&200&&1k&&&200&&4.5\\\hline
+5&CMOS&TTL&5&10k&&200&&&100k&&0.2\\\hline
+5&TTL&CMOS&0&10k&&1k&&10&200&&\\\hline
+\end{tabular}}
+\newpage
+\setlength{\parskip}{4pt}
+\partq{四}{设计}{24}
+\subq1{10} 若以 CMOS 工艺实现逻辑运算 $F$ 如图所示，其中输入、输出都以反相器为缓冲级，已知 $h(ABCDE)=ABC+BCE+DE+B'$。
+\fig{\begin{tikzpicture}[wire,scale=.86]
+\draw (0,-.6)rectangle(4.6,4.6) (1.7,-.35)rectangle(3.1,4.35);
+\foreach \y/\u/\v in {4/A/a,3/B/b,2/C/c,1/D/d,0/E/e}{
+\inv{.3}{\y}\draw (-.65,\y)node[left]{$\u$}--(.3,\y) (1.2,\y)--(1.7,\y)node[midway,above]{$\v$};}
+\node at (2.4,2){\Large ?};\inv{3.55}2
+\draw (3.1,2)--(3.55,2)node[midway,above]{$h$} (4.45,2)--(5.25,2)node[right]{$F$};
+\node[right] at (6.5,3){（1）\pt2 请写出图中的};
+\node[right] at (6.9,1.6){$F(ABCDE)=$\blank{4}};
+\end{tikzpicture}}
+\q2\pt8 请设计出 $h(abcde)$ 的内部实现图，力求最简，使用的 MOS 管数量最少。
+\mos\room
+\subq2{14} $x_0$ 是 1 位无符号二进制数，$d_1d_0$ 是 2 位无符号二进制数，进行运算 $Y=(d_1d_0)^2+4(x_0)+2$。设计和实现电路对 $Y$ 进行判别，能否被 3 整除。
+\q1\pt6 确定输入、输出变量，说明编码含义，列出真值表。
+\room
+\q2\pt8 基于一片器件（教材 159 页图 4.4.7（b）），附加必要的门电路，实现上述功能。画出电路图，标明输入输出。
+\room\mbox{}
+\includepdf[pages=-,pagecommand={}]{2022-original.pdf}
+\end{document}
+

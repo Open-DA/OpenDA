@@ -1,0 +1,330 @@
+% !TeX program = xelatex
+% UTF-8，XeLaTeX 单文件。按题型重排，图形均为 TikZ。
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=17.5mm,right=17.5mm,top=16mm,bottom=19mm,footskip=10mm]{geometry}
+\usepackage{xeCJK,amsmath,amssymb,tikz,array}
+\IfFontExistsTF{SimSun}{\setCJKmainfont[BoldFont=SimHei]{SimSun}\setCJKsansfont{SimHei}}{\setCJKmainfont[BoldFont=FandolHei-Regular.otf]{FandolSong-Regular.otf}\setCJKsansfont{FandolHei-Regular.otf}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\linespread{1.19}
+% 将题干与对应图表留在一起，按剩余空间自动换页。
+\raggedbottom
+\newenvironment{questionblock}{\par\medskip\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{3pt}}{\par\end{minipage}\par}
+\newcommand{\blank}[1]{\underline{\hspace{#1cm}}}
+\newcommand{\yn}[2]{\par #1.\quad #2\hfill（\hspace{1.1cm}）}
+\newcommand{\q}[1]{\par\hangindent=2.1em （#1）}
+\newcommand{\pt}[1]{\mbox{\normalfont\normalsize\xeCJKsetup{CJKecglue={}}（#1分）}}
+\newcommand{\ns}{\,\mathrm{ns}}
+\newcommand{\koh}{\,\mathrm{k}\Omega}
+\newcommand{\uf}{\,\mu\mathrm F}
+\newcommand{\dotat}[1]{\fill #1 circle(1.35pt);}
+\newcommand{\fig}[1]{\par\smallskip\centerline{#1}\par\smallskip}
+\tikzset{wire/.style={line width=.65pt,>=latex,inner sep=2pt},block/.style={draw=black,line width=.78pt,minimum height=9mm,minimum width=16mm,align=center,font=\bfseries}}
+\pagestyle{plain} % 无页眉，页脚仅居中页码
+\begin{document}
+\centerline{\bfseries\LARGE 2026-B}
+\centerline{考试时间：120 分钟\qquad\qquad 回忆人\&整理人：$\Delta$}
+\centerline{\textbf{严禁直接拿本卷原题或截图向老师提问。}请用自己的话描述疑问。}
+\par\medskip\textbf{一、}画出波形图，\textbf{初态 $\boldsymbol{Q=1}$}\quad\pt{10}
+\newcommand{\nandg}[2]{\begin{scope}[shift={(#1,#2)}]\draw (0,.34)--(.48,.34)arc(90:-90:.34)--(0,-.34)--cycle (.91,0)circle(.09);\end{scope}}
+\newcommand{\pairg}{\nandg{0}{1}\nandg{0}{-1}
+\draw (1,1)--(2,1)node[right]{$Q$} (1,-1)--(2,-1)node[right]{$Q'$}
+(1.45,1)--(1.45,.54)--(-.35,-.54)|-(0,-.83)
+(1.45,-1)--(1.45,-.54)--(-.35,.54)|-(0,.83);
+\dotat{(1.45,1)}\dotat{(1.45,-1)}}
+% 横轴为时间，纵轴为逻辑电平。横轴略低于 0 电平，避免波形与轴线重合。
+\newcommand{\signalaxes}[2]{%
+  \draw[->,line width=.38pt] (0,-.135)--(14.58,-.135)node[right,font=\footnotesize]{$t$};
+  \draw[->,line width=.38pt] (0,-.135)--(0,#2+.2);
+  \foreach \lv/\height in {0/0,1/#2}{
+    \draw[line width=.35pt] (-.085,\height)--(0,\height);
+    \node[left,font=\scriptsize,inner sep=1pt] at (-.085,\height){\lv};}
+  \node[left] at (-.42,{#2/2}){#1};}
+\newcommand{\wave}[4]{\begin{scope}[shift={(0,#1)}]
+\signalaxes{#2}{.55}
+\draw[line width=.85pt] (0,#3) #4;\end{scope}}
+\newcommand{\response}{\signalaxes{$Q$}{.8}
+\draw[line width=.25pt,densely dotted] (0,0)--(14,0) (0,.8)--(14,.8);}
+\fig{\begin{tikzpicture}[wire,font=\small]
+\begin{scope}[shift={(2.7,1.91)},scale=0.96]
+\pairg
+\draw (-1,1.17)node[left]{$S_D'$}--(0,1.17) (-1,-1.17)node[left]{$R_D'$}--(0,-1.17);
+\end{scope}
+\node[font=\bfseries] at (.16,1.91){甲};
+\begin{scope}[shift={(7.59,0)},x=.646cm,y=1.16cm]
+\foreach \x in {2,4.7,6,8,9,10}{\draw[line width=.24pt,dash pattern=on 2pt off 2pt] (\x,0)--(\x,2.86);}
+\wave{2.25}{$S$}{.55}{-| (2,0)-|(6,.55)-|(8,0)-|(10,.55)--(14,.55)}
+\wave{1.25}{$R$}{0}{-|(4.7,.55)-|(9,0)--(14,0)}
+\response\end{scope}
+\begin{scope}[shift={(3.78,-3.05)},scale=0.79]
+\pairg\nandg{-2}{1.17}\nandg{-2}{-1.17}
+\draw (-1,1.17)--(0,1.17) (-1,-1.17)--(0,-1.17)
+(-2.95,1.34)node[left]{$S$}--(-2,1.34) (-2.95,-1.34)node[left]{$R$}--(-2,-1.34)
+(-2,1)--(-2.55,1)|-(-2,-1) (-2.55,0)--(-2.95,0)node[left]{CLK};
+\dotat{(-2.55,0)}
+\end{scope}
+\node[font=\bfseries] at (.16,-3.05){乙};
+\begin{scope}[shift={(7.59,-5.6)},x=.646cm,y=1.16cm]
+\foreach \x in {2,4,7,9}{\draw[line width=.24pt,dash pattern=on 2pt off 2pt] (\x,0)--(\x,3.86);}
+\wave{3.25}{$S$}{.55}{-|(1,0)-|(5.3,.55)-|(7,0)-|(9,.55)--(14,.55)}
+\wave{2.25}{$R$}{0}{-|(4,.55)-|(8,0)--(14,0)}
+\wave{1.25}{CLK}{0}{-|(2,.55)-|(4,0)-|(7,.55)-|(9,0)--(14,0)}
+\response\end{scope}
+\begin{scope}[shift={(2.3,-8.66)},scale=1]
+\draw (0,-1.2)rectangle(1.8,1.2);
+\foreach \y/\a/\b in {.83/J/1J,0/CLK/C1,-.83/K/1K}{\draw (-.6,\y)node[left]{\a}--(0,\y)node[right]{\b};}
+\foreach \y in {.83,-.83}{\draw (1.19,\y+.14)--(1.51,\y+.14)--(1.51,\y-.14);}
+\draw (1.8,.83)--(2.48,.83)node[right]{$Q$} (1.9,-.83)circle(.1) (2,-.83)--(2.48,-.83)node[right]{$Q'$};
+\end{scope}
+\node[font=\bfseries] at (.16,-8.66){丙};
+\begin{scope}[shift={(7.59,-11.2)},x=.646cm,y=1.16cm]
+\foreach \x in {2,4,6,8,10,12}{\draw[line width=.24pt,dash pattern=on 2pt off 2pt] (\x,0)--(\x,3.86);}
+\wave{3.25}{CLK}{.55}{-|(2,0)-|(4,.55)-|(6,0)-|(8,.55)-|(10,0)-|(12,.55)--(14,.55)}
+\wave{2.25}{$J$}{.55}{-|(.5,0)-|(1,.55)-|(2.8,0)-|(4.6,.55)-|(6.65,0)-|(8.5,.55)-|(10.6,0)--(14,0)}
+\wave{1.25}{$K$}{.55}{-|(2,0)-|(3,.55)-|(5,0)-|(6.5,.55)-|(7,0)-|(8.4,.55)--(14,.55)}
+\response\end{scope}
+\draw[line width=.3pt] (0,-.53)--(17.34,-.53) (0,-6.13)--(17.34,-6.13);
+\end{tikzpicture}}
+\par\medskip
+\textbf{二、判断}\quad\pt{10}\par
+\yn{1}{组合逻辑电路中，即使只有一个输入变量发生变化，也可能出现竞争冒险。}
+\yn{2}{对由组合逻辑电路和触发器（FF）组成的电路，都应该列出状态方程和输出方程来分析。}
+\yn{3}{触发器可以依靠正反馈保持稳定的 0 或 1 状态。}
+\yn{4}{ROM 能实现存储，是因为其内部结构包含反馈。}
+\yn{5}{多谐振荡器可以使用负反馈来实现。}
+\yn{6}{Moore 电路中虽然没有输入，但是描述电路时也有驱动方程组。}
+\yn{7}{时序电路的最高工作频率会随着触发器个数的增加而提升。}
+\yn{8}{时序电路的状态化简与第二章中的逻辑化简不同。}
+\yn{9}{流水线设计时插入的触发器可以是电平触发的 SR 触发器。}
+\yn{10}{施密特触发器中，$V_{T+}$ 不一定大于 $V_{T-}$。}
+\begingroup\linespread{1.06}\selectfont\setlength{\parskip}{3pt}
+\begin{questionblock}
+\textbf{三、填空}\quad\pt{34}
+\q{1}\pt{6} 两只 TTL 工艺的 OC 门输出端构成线与结构，接至 CMOS 三态反相器的低有效使能端。电源为 $5\,\mathrm V$，TTL 高、低电平典型值分别为 $3.4\,\mathrm V$ 和 $0.2\,\mathrm V$，CMOS 分别为 $5\,\mathrm V$ 和 $0\,\mathrm V$。填写表中空格，高阻态用 Z 表示。
+\par\begin{minipage}{.50\linewidth}\centering
+\begin{tikzpicture}[wire,scale=.7,font=\footnotesize]
+\draw (0,1)node[left]{$V_{IA}$}--(2.2,1) (0,-1)node[left]{$V_{IB}$}--(2,-1);
+\foreach \y/\v in {.54/2,-1.46/1}{
+\draw (1,\y)--(2.2,\y) (1,\y)--++(0,-.23)node[draw,circle,anchor=north,inner sep=1pt] (src\v) {$V_\v$};
+\draw (src\v.south)--++(0,-.16)++(-.21,0)--++(.42,0);}
+\draw[fill=white] (2,1.32)..controls(2.43,.77)..(2,.22)..controls(2.9,.22)and(3.28,.43)..(3.6,.77)..controls(3.28,1.11)and(2.9,1.32)..cycle;
+\draw (1.8,1.32)..controls(2.23,.77)..(1.8,.22);
+\draw[fill=white] (2,-.69)--(3.06,-.69)arc(90:-90:.54)--(2,-1.77)--cycle;
+\foreach \y in {.77,-1.23}{\node at (2.75,\y){$\diamond$};\draw (3.6,\y)--(5,\y);}
+\draw (5,-1.23)--(5,1.16)--(4.85,1.28)--(5.15,1.48)--(4.85,1.68)--(5.15,1.88)--(5,2)--(5,2.35)node[above]{$V_{CC}$};
+\node[right] at (5.2,1.62){$R_C$};
+\draw (5,-.18)--(8,-.18)--(8,-.73) (8,-.838)circle(.108);
+\draw (4.54,.26)--(5.03,.26)arc(90:-90:.44)--(4.54,-.62)--cycle;
+\fill (5,-.18)circle(2.25pt);
+\draw[->,thin] (6.38,.89)node[above]{线与}--(5.37,.115);
+\dotat{(5,.77)}
+\draw (7.4,-.62)--(7.4,-1.98)--(8.65,-1.3)--cycle (8.76,-1.3)circle(.11) (8.87,-1.3)--(10,-1.3)node[right]{$V_3$};
+\draw (7.4,-1.3)--(6.65,-1.3)--(6.65,-1.79)node[draw,circle,anchor=north,inner sep=3pt](ve){$V_{IE}$};
+\draw (ve.south)--++(0,-.16)++(-.21,0)--++(.42,0);
+\node at (7.88,-1.3){$\triangledown$};
+\end{tikzpicture}
+
+\end{minipage}\hfill\begin{minipage}{.49\linewidth}\centering
+{\normalsize\setlength{\tabcolsep}{1.5pt}\renewcommand{\arraystretch}{2.12}\begin{tabular}{|*{6}{>{\centering\arraybackslash}m{1.27cm}|}}\hline
+$V_{IA}$& $V_2$ &$V_{IB}$& $V_1$ &$V_{IE}$& $V_3$\\\hline
+$5\,\mathrm V$&&悬空&&$3.4\,\mathrm V$&\\\hline
+$0\,\mathrm V$&&&$0.1\,\mathrm V$&$0.2\,\mathrm V$&\\\hline
+\end{tabular}}
+
+\end{minipage}
+\end{questionblock}
+\par\smallskip
+\q{2}\pt{8} 现有 ROM 芯片，每片有 4 条地址线、8 条数据线。若构成字长为 16 位、总容量为 $1\,\mathrm{Mbit}$ 的存储系统，求单片容量、所需芯片数、系统地址线数和所需译码器规格。\textbf{取 $\boldsymbol{1\,\mathrm M=2^{20}}$}。
+\par\quad 单片 \blank{1.8} bits，共 \blank{1.5} 片，地址线 \blank{1.4} 条，译码器 \blank{3}。
+
+\par\smallskip
+\q{3}\pt{2} 将教材图 6.3.13 中同步二进制减法计数器的驱动方程改为下式，其余条件不变。改后的电路是 \blank{1.8} 进制计数器。
+\fig{$\begin{aligned}
+T_0&=1, &\qquad T_1&=Q_0'(Q_2'Q_1')',\\
+T_2&=Q_0'Q_1'+Q_2'Q_1, & T_3&=Q_0'Q_1'Q_2'+Q_3Q_2Q_0.
+\end{aligned}$}
+\par\smallskip
+\q{4}\pt{4} 分析下图所示两个电路，分别判断为几进制计数器。
+\fig{\begin{tikzpicture}[wire,font=\small,x=.94cm,y=.79cm]
+\foreach \x/\chip/\data/\id in {0/74161/{1,0,0,1}/a,9/74LS191/{0,0,1,1}/b}{
+\begin{scope}[shift={(\x,0)}]
+\draw (0,0)rectangle(4,2.5);
+\node at (2,1.25){\chip};
+\foreach \b [count=\j from 0] in \data{
+\pgfmathtruncatemacro{\k}{3-\j}
+\draw (.87+.76*\j,2.5)node[below]{$D_{\k}$}--++(0,.35)node[above]{$\b$}
+(.87+.76*\j,0)node[above]{$Q_{\k}$}--++(0,-.32);}
+\draw (-.57,.61)node[left]{CLK}--(0,.61) (0,.48)--(.19,.61)--(0,.74);
+\node[left] at (4,1.25){LD};\draw (4.09,1.25)circle(.09);
+\node at (2,-1.55){(\id)\quad\blank{1.6} 进制};
+\end{scope}}
+\draw (-.62,1.88)node[left]{1}--(0,1.88)node[right]{EP} (-.36,1.88)|-(0,1.3)node[right]{ET};
+\dotat{(-.36,1.88)}
+\draw (4,1.88)node[left]{C}--(4.62,1.88) (4.62,1.6)--(5.14,1.88)--(4.62,2.16)--cycle
+(5.23,1.88)circle(.09) (5.32,1.88)--(5.75,1.88)|-(4.18,1.25)
+(4,.61)node[left]{$R_D$} (4.09,.61)circle(.09) (4.18,.61)--(4.71,.61)node[right]{1};
+\begin{scope}[shift={(9,0)}]
+\draw (-.58,1.88)node[left]{0}--(-.18,1.88) (-.09,1.88)circle(.09) (0,1.88)node[right]{S}
+(-.58,1.3)node[left]{$M=0$}--(0,1.3)node[right]{$\mathrm U'/\mathrm D$}
+(4,.68)node[left]{C/B}--(4.44,.68)
+(1.63,0)|-(4.2,-.93) (3.15,0)|-(4.2,-.58);
+\draw[fill=white] (4,-.38)..controls(4.23,-.62)and(4.23,-.88)..(4,-1.13)..controls(4.55,-1.13)and(4.81,-1)..(5,-.755)..controls(4.81,-.51)and(4.55,-.38)..cycle;
+\draw (5,-.755)--(5.44,-.755)|-(4.18,1.25);
+\end{scope}\end{tikzpicture}}
+\par\smallskip
+\q{5}\pt{8} 三个 CMOS 反相器首尾相接，其中一只为施密特反相器。电源电压 $10\,\mathrm V$，各门输出电阻 $R_o=500\,\Omega$，$R=5\koh$，$C=100\uf$。门延迟为 $t_{PD}=20\ns$、$t_{CD}=4\ns$，施密特反相器的阈值为 $V_{T+}=9\,\mathrm V$、$V_{T-}=3\,\mathrm V$。
+\fig{\begin{tikzpicture}[wire,x=.457cm,y=.55cm,line width=.55pt,font=\scriptsize,inner sep=1pt]
+\foreach \off/\id/\pos/\outid in {0/a/3/A,12.95/b/8/B,25.9/c/0/C}{
+\begin{scope}[shift={(\off,0)}]
+\node at (5.35,-1.19){\small(\id)};
+\foreach \x in {0,3,8}{
+\draw (\x,-.45)--++(1, .45)--++(-1,.45)--cycle (\x+1.1,0)circle(.1);}
+\begin{scope}[shift={(\pos,0)}]
+\draw (.12,-.16)--(.41,-.16)--(.41,.16)--(.6,.16) (.24,-.16)--(.24,.16)--(.41,.16);
+\end{scope}
+\draw (1.2,0)--(3,0) (4.2,0)--(5,0)--(5.14,.15)--(5.42,-.15)--(5.7,.15)--(5.98,-.15)--(6.12,0)--(8,0)
+(7,0)--(7,-.49) (6.7,-.49)--(7.3,-.49) (6.7,-.64)--(7.3,-.64) (7,-.64)--(7,-1) (6.75,-1)--(7.25,-1)
+(9.2,0)--(10.48,0)node[right]{$v_{\mathrm{O\outid}}$} (9.85,0)--(9.85,1.08)--(-.49,1.08)|-(0,0);
+\fill (7,0)circle(1pt) (9.85,0)circle(1pt);
+\node[above] at (5.56,.15){$R$};\node[above] at (7.23,.02){$V_C$};\node[left] at (6.58,-.66){$C$};
+\end{scope}}
+\end{tikzpicture}}
+
+\par （i）上电后，图（\blank{1.5}）中的电路不会稳定在某一个静态工作点。待电路稳定后，用示波器观察 $v_{\mathrm{OA}}$、$v_{\mathrm{OB}}$、$v_{\mathrm{OC}}$，矩形波质量最好的是图（\blank{1.5}）中电路的输出。
+\par （ii）若读得某一波形的周期 $T\approx240\ns$，则该波形可能是图（\blank{1.5}）中电路的输出，估计其占空比 $q$ 约为 \blank{1.8}。
+\begin{questionblock}
+\q{6}\pt{6} 设计简易信号发生器。输入为两位控制信号 $F_1F_0$，输出为模拟信号。改变 $F_1F_0$ 的取值，可以选择不同的周期波形，如方波、三角波等。系统结构如下图所示。
+\fig{\begin{tikzpicture}[wire,font=\small]
+\node[block,minimum width=2.86cm] (D) at (0,0){D\\多时钟信号源};
+\node[block,minimum width=3.1cm] (A) at (4.56,0){A\\地址信号发生器};
+\node[block,minimum width=2.71cm] (B) at (9.01,0){B\\波形数据表};
+\node[block,minimum width=2.46cm] (C) at (13.1,0){C\\模拟信号转换};
+\draw[->] (D)--node[above]{时钟}(A);
+\draw[->] (A)--node[above]{地址}(B);
+\draw[->] (B)--node[above]{数据}(C);
+\draw[->] (C)--(15.6,0)node[below left]{输出};
+\draw[->] (9.01,1.27)node[above]{$F_1F_0$}--(B);
+\end{tikzpicture}}
+\par\quad 最多能选择 \blank{1.3} 种周期波形。模块 A 应采用 \blank{3}，模块 C 应采用 \blank{3}。
+\end{questionblock}
+\endgroup
+\begin{questionblock}
+\textbf{四、}输入为两个二进制无符号整数 $B_1B_0$、$A_1A_0$。以 4 选 1 数据选择器为核心器件，设计电路判断两数的乘积能否被 3 整除。\textbf{可添加必要的门电路，力求电路精简}。\quad\pt{8}
+\par\medskip
+% 仅提供器件轮廓和端子，保留左右接线空间。
+\fig{\begin{tikzpicture}[wire,font=\small]
+\path[use as bounding box] (-10,-3.9)rectangle(6.8,3.4);
+\begin{scope}[scale=.78]
+\draw[line width=.8pt] (0,1.84)--(2.25,1.18)--(2.25,-1.18)--(0,-1.84)--cycle;
+\foreach \j/\y/\code in {3/1.12/11,2/.375/10,1/-.375/01,0/-1.12/00}{
+\draw (-1.18,\y)node[left]{$D_{\j}$}--(0,\y);
+\node[right] at (.08,\y){\code};}
+\draw (2.25,0)--(3.45,0);
+\draw (.72,-1.629)--(.72,-2.12)node[below]{$A_1$}
+(1.63,-1.362)--(1.63,-2.12)node[below]{$A_0$};
+\end{scope}
+\end{tikzpicture}}
+\end{questionblock}
+\par\bigskip\bigskip
+\textbf{五、}\quad\pt{10}
+\newcommand{\norg}[2]{\begin{scope}[shift={(#1,#2)}]
+\draw[fill=white] (0,.4)..controls(.25,.14)and(.25,-.14)..(0,-.4)..controls(.5,-.4)and(.85,-.23)..(1,0)..controls(.85,.23)and(.5,.4)..cycle (1.09,0)circle(.09);
+\end{scope}}
+\fig{\begin{tikzpicture}[wire,font=\small,x=.89cm,y=1cm]
+\foreach \x/\i in {0/0,5.55/1,11.1/2}{
+\begin{scope}[shift={(\x,0)}]
+\draw (0,0)rectangle(1.6,2.7);
+\node[above] at (.8,2.7){$\mathrm{FF}_{\i}$};
+\node[right] at (0,2.2){1J};\node[right] at (0,.5){1K};
+\draw (0,1.19)--(.21,1.35)--(0,1.51) (.23,1.35)node[right]{C1}
+(-.5,-.62)|-(0,1.35) (1.6,2.2)--(2.23,2.2)
+(1.7,.5)circle(.1) (1.8,.5)--(2.23,.5);
+\node[above] at (2.04,2.2){$Q_\i$};\node[above] at (2.04,.5){$Q_\i'$};
+\end{scope}}
+\draw (-1.24,-.62)node[left]{CLK}--(10.6,-.62);
+\dotat{(-.5,-.62)}\dotat{(5.05,-.62)}
+\draw (-1.24,3.8)node[left]{$A$}--(9.21,3.8)|-(9.6,2.42)
+(-.99,3.8)|-(0,.5) (-.99,2.2)--(0,2.2)
+(3.32,3.8)|-(4.22,2.38)
+(2.23,2.2)--(2.75,2.2)|-(4.22,2.02)
+(5.2,2.2)--(5.55,2.2);
+\dotat{(-.99,3.8)}\dotat{(-.99,2.2)}\dotat{(3.32,3.8)}
+\norg{4.02}{2.2}
+\draw (2.75,2.2)|-(2.96,3.28)--(8.6,3.28)|-(9.6,2.2)
+(7.78,2.2)--(8.1,2.2)|-(9.6,1.98)
+(8.1,1.1)-|(9.14,.5)--(11.1,.5)
+(10.58,2.2)--(11.1,2.2);
+\dotat{(2.75,2.2)}\dotat{(2.75,2.02)}\dotat{(8.1,1.98)}
+\norg{9.4}{2.2}
+\draw (13.33,2.2)--(13.73,2.2)|-(14.2,1.82)
+(8.1,1.1)--(8.1,1.98) (8.1,1.1)--(8.1,-1.1)--(13.96,-1.1)|-(14.2,1.48);
+\dotat{(8.1,1.1)}
+\nandg{14.2}{1.65}
+\draw (15.2,1.65)--(15.56,1.65)node[right]{$Y$};
+\draw (-.99,.5)--(-.99,-1.91)--(.8,-1.91) (2.75,2.02)--(2.75,-1.08)--(.18,-1.08)|-(.8,-1.57);
+\dotat{(-.99,.5)}
+\nandg{.8}{-1.74}
+\draw (1.8,-1.74)--(2.05,-1.74)|-(3.4,-2.15)
+% Q2' 从门下方绕回左侧，接入或非门的下输入端。
+(13.33,.5)--(13.52,.5)--(13.52,-3.15)--(2.68,-3.15)|-(3.4,-2.51)
+(4.38,-2.33)--(4.64,-2.33)|-(5.55,.5);
+\norg{3.2}{-2.33}
+\end{tikzpicture}}
+\par\medskip\q{1}仅填写 $A=1$ 时的状态转换表，每格填写 $Q_2^*Q_1^*Q_0^*/Y$。
+\fig{\renewcommand{\arraystretch}{2.45}\begin{tabular}{|c|*{8}{>{\centering\arraybackslash}m{1.27cm}|}}\hline
+$A\backslash Q_2Q_1Q_0$&000&001&010&011&100&101&110&111\\\hline
+1&&&&&&&&\\\hline
+\end{tabular}}
+\par\medskip\q{2}各门的 $t_{PD}=4\ns$、$t_{CD}=2\ns$。触发器的 $t_{PCQ}=9\ns$、$t_{CCQ}=3\ns$、$t_{\rm setup}=5\ns$、$t_{\rm hold}=2\ns$。求 $A$ 的建立时间、保持时间及 CLK 的最小周期。
+\par\quad $t_{\rm setup,A}\ge$ \blank{1.4} ns\qquad $t_{\rm hold,A}\ge$ \blank{1.4} ns\qquad $T_{\rm CLK(min)}=$ \blank{1.4} ns
+
+\begin{questionblock}
+\textbf{六、}为 700 至 707 号共 8 间教室设计一套烟雾报警系统。每间教室安装 8 个烟雾探头，每个探头可检测 10 个烟雾浓度等级。0 级表示无烟雾，9 级表示烟雾最浓。当烟雾浓度等级\textbf{大于 5} 时系统报警。\quad\pt{16}
+\par 警卫处的显示系统自动逐个巡检各探头。五位数码管的前三位显示教室号，第四位显示该教室内的探头序号，第五位显示该探头当前检测到的烟雾浓度等级。下图为显示示例。
+% 面板读数为说明各数位用途而设置的示例，并非题设参数。
+\begingroup
+\newcommand{\segmentbar}[3]{%
+  \begin{scope}[shift={(#1,#2)},rotate=#3]
+  \fill (-.414,0)--(-.34,.066)--(.34,.066)--(.414,0)--(.34,-.066)--(-.34,-.066)--cycle;
+  \end{scope}}
+\newcommand{\digitface}[2]{%
+  \begin{scope}[shift={(#1,0)}]
+  \draw[rounded corners=1.5pt] (-.705,-1.14) rectangle (.705,1.14);
+  % a,b,c,d,e,f,g 顺时针从顶边开始，g 为中段。
+  \foreach \part/\sx/\sy/\rot in {a/0/.89/0,b/.445/.445/90,c/.445/-.445/90,d/0/-.89/0,e/-.445/-.445/90,f/-.445/.445/90,g/0/0/0}{
+    \foreach \lit in {#2}{\ifx\lit\part\segmentbar{\sx}{\sy}{\rot}\fi}
+  }
+  \end{scope}}
+\fig{\begin{tikzpicture}[wire,font=\footnotesize,scale=.76]
+\draw[rounded corners=4pt] (-1.04,-1.39) rectangle (10.49,1.39);
+\digitface{0}{a,b,c}
+\digitface{1.64}{a,b,c,d,e,f}
+\digitface{3.28}{a,b,c,d,g}
+\digitface{6.4}{a,b,g,e,d}
+\digitface{9.45}{a,c,d,e,f,g}
+\foreach \x in {4.85,7.92}{\draw[thin] (\x,-1.03)--(\x,1.03);}
+\foreach \x/\lab in {1.64/教室号,6.4/探头序号,9.45/烟雾浓度等级}{
+\node[below] at (\x,-1.47){\lab};}
+\end{tikzpicture}}
+\endgroup
+\q{1}为便于人眼观察各探头的烟雾浓度，建议巡检频率为 \blank{2.5} Hz。
+\q{2}若为每个探头分配一个唯一编号，则至少需要 \blank{1.7} 位二进制数进行编码。
+\q{3}探头输出 \blank{1.4} 位的二进制数据线，且每个烟雾探头输出一定是（\hspace{2.5cm}）结构。
+\q{4}为了实现巡检显示功能，除数码管的显示译码模块外，一定含组合电路模块（\hspace{3.5cm}）\\[3pt]（简要填模块名，如“$x$ 选 1 数据选择器”）。建议用第四章的（\hspace{1.95cm}）电路实现（填芯片编号）。
+\par\hspace*{2.1em}\hangindent=2.1em 除时钟源产生的多谐振荡器外，还一定包含时序电路模块（\hspace{3.5cm}），\\[3pt]建议用第六章的（\hspace{1.95cm}）电路实现（填芯片编号）。
+\end{questionblock}
+\par\bigskip\bigskip
+\textbf{七、}下图为组合电路的信号流图，模块中的数字为传输延迟时间，单位为 ns。\quad\pt{12}
+\fig{\begin{tikzpicture}[wire,x=3.35cm,y=2.5cm]
+\foreach \i/\x/\y/\t in {A/0/2/20,B/1/2/30,C/2/2/20,K/3/2/20,D/0/1/20,P/1/1/50,H/2/1/30,M/3/1/30,G/0/0/30,E/1/0/20,F/2/0/20,J/3/0/20}{
+\node[block] (\i) at (\x,\y){\i\enspace\t};}
+\foreach \a/\b in {A/B,B/C,C/K,A/D,B/P,C/H,K/M,D/P,H/P,H/M,D/G,P/E,H/F,M/J,G/E,E/F,F/J}{\draw[->](\a)--(\b);}
+\draw[->](-.75,2)node[left]{In0}--(A);\draw[->](-.75,0)node[left]{In1}--(G);
+\foreach \a/\y/\n in {K/2/0,M/1/1,J/0/2}{\draw[->](\a)--(3.75,\y)node[right]{Out\n};}
+\end{tikzpicture}}
+\q{1}不进行流水线设计时，吞吐率为 \blank{2.5} $\mathrm{ns}^{-1}$，延迟为 \blank{2.5} ns。
+\q{2}限制最大吞吐率的瓶颈模块为 \blank{2}。
+
+\q{3}在获得\textbf{最大吞吐率的前提}下，采用\textbf{最少的流水线级数}，在图中画出各级流水线。\quad\pt{4}
+\par\quad 对应的吞吐率为 \blank{2.8} $\mathrm{ns}^{-1}$\quad\pt{1}，延迟为 \blank{2.8} ns\quad\pt{1}。
+\end{document}

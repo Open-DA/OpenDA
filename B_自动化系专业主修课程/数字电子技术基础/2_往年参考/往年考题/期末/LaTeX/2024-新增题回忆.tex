@@ -1,0 +1,89 @@
+% !TeX program = xelatex
+% UTF-8，XeLaTeX 单文件。图形均为 TikZ。
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=17.5mm,right=17.5mm,top=16mm,bottom=19mm,footskip=10mm]{geometry}
+\usepackage{xeCJK,amsmath,amssymb,tikz,array}
+\IfFontExistsTF{SimSun}{\setCJKmainfont[BoldFont=SimHei]{SimSun}\setCJKsansfont{SimHei}}{\setCJKmainfont[BoldFont=FandolHei-Regular.otf]{FandolSong-Regular.otf}\setCJKsansfont{FandolHei-Regular.otf}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\linespread{1.19}
+% 将题干与对应图表留在一起，按剩余空间自动换页。
+\raggedbottom
+\newenvironment{questionblock}{\par\medskip\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{3pt}}{\par\end{minipage}\par}
+\newcommand{\blank}[1]{\underline{\hspace{#1cm}}}
+\newcommand{\yn}[2]{\par #1.\quad #2\hfill（\hspace{1.1cm}）}
+\newcommand{\q}[1]{\par\hangindent=2.1em （#1）}
+\newcommand{\pt}[1]{\mbox{\normalfont\normalsize\xeCJKsetup{CJKecglue={}}（#1分）}}
+\newcommand{\ns}{\,\mathrm{ns}}
+\newcommand{\koh}{\,\mathrm{k}\Omega}
+\newcommand{\uf}{\,\mu\mathrm F}
+\newcommand{\dotat}[1]{\fill #1 circle(1.35pt);}
+\newcommand{\fig}[1]{\par\smallskip\centerline{#1}\par\smallskip}
+\tikzset{wire/.style={line width=.65pt,>=latex,inner sep=2pt},block/.style={draw=black,line width=.78pt,minimum height=9mm,minimum width=16mm,align=center,font=\bfseries}}
+\pagestyle{plain} % 无页眉，页脚仅居中页码
+\newcommand{\note}[1]{\par{\small\textbf{校注}\quad #1\par}}
+\newcommand{\circnum}[1]{\tikz[baseline=-.55ex]\node[draw,circle,inner sep=1pt,font=\small]{#1};}
+\begin{document}
+\centerline{\bfseries\LARGE 2024}
+\centerline{期末新增题回忆\qquad\qquad 原稿：徐天瑞\qquad\qquad 排版：$\Delta$}
+\centerline{\textbf{严禁直接拿本卷原题或截图向老师提问。}请用自己的话描述疑问。}
+\par\medskip
+\note{仅收录原稿中相对 2020、2022 年新增或改动的题目。以下按原稿顺序编号。}
+\par\bigskip\textbf{一、判断}
+\yn{1}{触发器之所以能存储数据，是因为负反馈。}
+\yn{2}{第六版教材第 351 页图 7.2.3 中，$D_5$ 和 $D_6$ 的作用都是偏置电平。}
+\yn{3}{多谐振荡电路是靠负反馈工作。}
+\par\bigskip\textbf{二、}设计简易信号发生器。\quad\pt{10}
+\par 当控制信号 $F_1F_0$ 分别为 $00$、$01$、$10$、$11$ 时，模块 A 分别输出频率为 $1\,\mathrm{MHz}$、$2\,\mathrm{MHz}$、$4\,\mathrm{MHz}$、$8\,\mathrm{MHz}$ 的信号作为时钟。
+\fig{\begin{tikzpicture}[wire]
+\node[block] (a) at (0,-1.94){A};
+\node[block] (b) at (0,0){B};
+\node[block] (c) at (5.1,0){C};
+\node[block,minimum width=26mm] (d) at (10.2,0){D\\[-2pt]\small D/A 转换器};
+\draw[->] (-.4,-3.18)node[below]{$F_0$}--(-.4,-2.39);
+\draw[->] (.4,-3.18)node[below]{$F_1$}--(.4,-2.39);
+\draw[->] (a)--node[right]{时钟信号}(b);
+\draw[->] (b)--node[above]{波形地址信号}node[below]{10 位}(c);
+\draw[->] (c)--node[above]{波形编码}node[below]{10 位}(d);
+\draw[->] (d)--(13.25,0)node[right]{周期波形};
+\end{tikzpicture}}
+\q{1}\pt{4} 试写出 A、B 的实现方式。用文字简要描述，如 4 位二进制计数器、8 选 1 数据选择器、单稳态触发器等。
+\par\medskip\quad A \blank{13.4}
+\par\medskip\quad B \blank{13.4}
+\q{2}\pt{4} C 应该为 \blank{3.1} 元件，最大存储容量至少为 \blank{2.5} bits。
+\q{3}\pt{2} D/A 转换器处理信号的周期不能大于 \blank{3.2}。
+\vfill
+\textbf{三、}分析下面的电路图。\quad\pt{8}
+\par 三个电路均采用 CMOS 工艺，$R=5\koh$，$C=200\uf$。电源电压为 $10\,\mathrm V$，各门的输出电阻 $R_o=500\,\Omega$，传输延迟时间 $t_{PD}=10\ns$，$t_{CD}=1\ns$。施密特反相器的 $V_{T+}=8\,\mathrm V$，$V_{T-}=4\,\mathrm V$。
+\fig{\begin{tikzpicture}[wire,x=.457cm,y=.55cm,line width=.55pt,font=\scriptsize,inner sep=1pt]
+\foreach \off/\id/\pos/\outid in {0/a/0/A,12.95/b/3/B,25.9/c/8/C}{
+\begin{scope}[shift={(\off,0)}]
+\node at (5.35,-1.19){\small(\id)};
+\foreach \x in {0,3,8}{
+\draw (\x,-.45)--++(1, .45)--++(-1,.45)--cycle (\x+1.1,0)circle(.1);}
+\begin{scope}[shift={(\pos,0)}]
+\draw (.12,-.16)--(.41,-.16)--(.41,.16)--(.6,.16) (.24,-.16)--(.24,.16)--(.41,.16);
+\end{scope}
+\draw (1.2,0)--(3,0) (4.2,0)--(5,0)--(5.14,.15)--(5.42,-.15)--(5.7,.15)--(5.98,-.15)--(6.12,0)--(8,0)
+(7,0)--(7,-.49) (6.7,-.49)--(7.3,-.49) (6.7,-.64)--(7.3,-.64) (7,-.64)--(7,-1) (6.75,-1)--(7.25,-1)
+(9.2,0)--(10.48,0)node[right]{$v_{\mathrm{O\outid}}$} (9.85,0)--(9.85,1.08)--(-.49,1.08)|-(0,0);
+\fill (7,0)circle(1pt) (9.85,0)circle(1pt);
+\node[above] at (5.56,.15){$R$};\node[above] at (7.23,.02){$V_C$};\node[left] at (6.58,-.66){$C$};
+\end{scope}}
+\end{tikzpicture}}
+\q{1}上电后，图（\blank{1.6}）中的电路不会稳定在某一个静态工作点。调整图（\blank{1.6}）中的 $R$ 可以调整电路的工作频率。
+\q{2}上电待电路稳定后，用示波器观察三个电路的 $v_{\mathrm{OA}}$、$v_{\mathrm{OB}}$、$v_{\mathrm{OC}}$。若读得波形周期 $T=120\ns$，则可能是电路（\blank{1.6}）的波形，估计该波形的占空比 $q$ 约为 \blank{1.8}。
+\note{原稿标注本题共 8 分，所附往年题截图的分值与之不符，未据截图分配小题分数。}
+\newpage
+\textbf{四、}设计一个串行数据检测器，实时判别已经输入的二进制数能否被 8 整除。\quad\pt{16}
+\par 该检测器有一位输入，二进制数据串行依次\textbf{从左到右，从最高位顺序输入}。
+\par 用一盏灯的亮灭表示输出。初始时灯亮。每输入一位，若截至此时输入的二进制数能被 8 整除，灯亮，否则灯灭。
+\par 请采用同步时序电路中的 Moore 型状态机设计该检测器，要求\textbf{状态数最少}。
+\par\bigskip\q{1}\pt{2} 简述设计思路。
+\vspace*{2.35cm}
+\q{2}\pt{6} 画出状态转换图，并说明每个状态的含义和状态间的转换条件。
+\vspace*{6.25cm}
+\q{3}\pt{4} 写出状态方程组和输出方程。
+\vspace*{3.95cm}
+\q{4}\pt{4} 画出电路图。
+\end{document}

@@ -1,0 +1,205 @@
+% !TeX program = xelatex
+% UTF-8 / XeLaTeX
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=17.5mm,right=17.5mm,top=16mm,bottom=19mm,footskip=10mm]{geometry}
+\usepackage{xeCJK,amsmath,amssymb,tikz,array}
+\IfFontExistsTF{SimSun}{\setCJKmainfont[BoldFont=SimHei]{SimSun}\setCJKsansfont{SimHei}}{\setCJKmainfont[BoldFont=FandolHei-Regular.otf]{FandolSong-Regular.otf}\setCJKsansfont{FandolHei-Regular.otf}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\linespread{1.19}
+
+\raggedbottom
+\newenvironment{questionblock}{\par\medskip\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{3pt}}{\par\end{minipage}\par}
+\newcommand{\blank}[1]{\underline{\hspace{#1cm}}}
+\newcommand{\yn}[2]{\par #1.\quad #2\hfill（\hspace{1.1cm}）}
+\newcommand{\q}[1]{\par\hangindent=2.1em （#1）}
+\newcommand{\pt}[1]{\mbox{\normalfont\normalsize\xeCJKsetup{CJKecglue={}}（#1分）}}
+
+\newcommand{\koh}{\,\mathrm{k}\Omega}
+
+\newcommand{\dotat}[1]{\fill #1 circle(1.35pt);}
+\newcommand{\fig}[1]{\par\smallskip\centerline{#1}\par\smallskip}
+\tikzset{wire/.style={line width=.65pt,>=latex,inner sep=2pt},block/.style={draw=black,line width=.78pt,minimum height=9mm,minimum width=16mm,align=center,font=\bfseries}}
+\pagestyle{plain} % 无页眉，页脚仅居中页码
+\newcommand{\partq}[3]{\par\medskip\textbf{#1、}#2\pt{#3}\par}
+\newcommand{\subq}[2]{\par #1.\,\pt{#2}}
+\newcommand{\gap}{（\hspace{1.5cm}）}
+\newcommand{\room}{\par\vfill}
+
+\newcommand{\inv}[2]{\draw (#1,#2)++(0,.36)--++(.7,-.36)--++(-.7,-.36)--cycle (#1,#2)++(.8,0)circle(.1);}
+\newcommand{\res}[2]{\draw (#1,#2)--++(.12,0)--++(.1,.15)--++(.2,-.3)--++(.2,.3)--++(.2,-.3)--++(.1,.15)--++(.12,0);}
+\newcommand{\gnd}[2]{\draw[line width=1.5pt] (#1,#2)++(-.19,0)--++(.38,0);}
+
+\newcommand{\mos}{\fig{\begin{tikzpicture}[wire,font=\small]
+\foreach \x/\lab in {0/PMOS,5/NMOS}{\begin{scope}[shift={(\x,0)}]
+\node at (-2.29,0){\lab};
+\draw (-1,0)node[left]{$G$}--(-.49,0) (-.27,-.43)--(-.27,.43) (-.16,-.49)--(-.16,.49)
+(0,.85)node[above]{$D$}--(0,.38)--(-.16,.38) (0,-.85)node[below]{$S$}--(0,-.38)--(-.16,-.38);
+\ifnum\x=0\draw (-.38,0)circle(.11);\else\draw (-.49,0)--(-.27,0);\fi
+\end{scope}}
+\end{tikzpicture}}}
+\begin{document}
+\centerline{\bfseries\LARGE 2020-10-28}
+\centerline{数字电子技术基础期中小测\qquad 整理人：$\Delta$}
+\centerline{\textbf{严禁直接拿本卷原题或截图向老师提问。}请用自己的话描述疑问。}
+
+\newcommand{\orgate}[2]{\begin{scope}[shift={(#1,#2)}]\draw (0,.43)..controls(.27,0)..(0,-.43)..controls(.85,-.43)..(1.2,0)..controls(.85,.43)..cycle;\end{scope}}
+\newcommand{\xorarc}[2]{\begin{scope}[shift={(#1,#2)}]\draw(-.15,.43)..controls(.12,0)..(-.15,-.43);\end{scope}}
+\newcommand{\oc}[2]{\begin{scope}[shift={(#1,#2)}]\draw (0,.2)--(.11,0)--(0,-.2)--(-.11,0)--cycle (-.16,-.22)--(.16,-.22);\end{scope}}
+\newcommand{\meter}[3]{\draw (#1,#2)--(#1,-1.94);\node[circle,draw,fill=white,minimum size=.62cm,inner sep=1pt] at (#1,-1.16){$#3$};\gnd{#1}{-1.94}}
+\newcommand{\sidepair}[2]{\par\noindent\begin{minipage}{.385\linewidth}\centering #1\end{minipage}\hfill\begin{minipage}{.605\linewidth}#2\end{minipage}\par}
+
+\partq{一}{逻辑式的表达与化简}{18}
+\subq17 $Y=A'B+BCD+ABD+A'C'+B'C'D'+A'CD'+B'CD'$
+\q1\pt4 请将上式化简成最简与或逻辑式。
+\room
+\q2\pt3 将化简后的结果表达成适合或非门（不限制输入个数）实现的表达式。
+\room
+\subq26 $\begin{cases}Y=A'B'D'+ABC'+AB'CD'\\\text{约束条件：}B'D+AB'C'=0\end{cases}$
+\par 将该逻辑函数表达成最小项之和（请整理成编号）、最大项之积（请整理成编号）。
+\room
+\subq35 请用卡诺图化简。
+\fig{$Y(ABCDE)=\displaystyle\sum m(0,2,4,6,8,10,12,14,16,17,18,20,21,24,25,26,28,29)$}
+\room\room\mbox{}\newpage
+\partq{二}{判断}{10}
+\yn{1}{代入定理是数字电路的设计分层模块化的依据，且不改变电子电路的各种特性。}
+\yn{2}{在总线结构中，与总线相连的那些电路端口有可能没有物理连接。}
+\yn{3}{CMOS 门电路与 TTL 门电路相比较，前者总功耗主要是动态功耗，与电路工作频率相关。后者的总功耗中不能忽略静态功耗，但其总功耗也受电路工作频率影响。}
+\yn{4}{CMOS 门电路的动态功耗大小与电路的工作频率和工作电压密切相关，与工艺尺寸无关。}
+\yn{5}{第 6 版 115 页图 3.4.27 中的 TTL 与非门在输出高电平时，$T_2$ 管处于截止状态。}
+\yn{6}{外加电场方向与 PN 结内部的空间电荷区电场方向相同时，PN 结导通。}
+\yn{7}{第 6 版 117 页图 3.4.29 中的 TTL 或非门在输出低电平时，$T_4$ 管处于饱和导通状态。}
+\yn{8}{数字电子电路之所以可靠是因为比模拟电子电路的误差更小。}
+\yn{9}{当 PMOS 管的栅极电压低于衬底电压形成垂直电场才能形成沟道。}
+\yn{10}{OC 门和 OD 门的输出可以直接和总线相连。}
+\partq{三}{填空}{46}
+\subq14 请将 10 进制数 77 转换为 6 进制\gap，转换为 3 进制\gap。
+\subq26  根据天津机动车牌号编码方式如津 XXYY（其中 X 可以是阿拉伯数字或大写英文字母，不包括 O、I，Y 是阿拉伯数字），则天津机动车保有量的理论上限是\gap 辆。若将车牌号直接转换成 2 进制代码进行存储和查询，一个机动车的车牌号 XXYY 至少需要\gap 位 2 进制代码。若希望在现有编码机制上，通过增加编码来直接区分动力是汽油、柴油、天然气、电动、混合动力，至少需要增加\gap 位 2 进制代码。
+
+\subq35 5 输入变量的逻辑函数能实现的逻辑功能共有\gap 种。其中任何一个 5 输入变量逻辑函数 $F$ 表示成最简与或项，该表达式最多能含有\gap 个相或的与项，每个与项最多含有\gap 个变量。
+\subq42 请将二进制补码 $1010111101.111$ 表示为等值的 10 进制数（\hspace{3cm}）。
+\subq54 将 $-265.75$ 用二进制补码表示，整数位至少需要\gap 位，小数位至少需要\gap 位，表示为（\hspace{4cm}）。
+\subq61 在第 3 章中，具有\gap 结构的门可以在总线连接中使用。
+\subq74
+\sidepair{\begin{tikzpicture}[wire,scale=.95,font=\small]
+\draw (0,.44)--(.56,.44)arc(90:-90:.44)--(0,-.44)--cycle
+(-1,.21)node[left]{$A$}--(0,.21) (-1,-.21)node[left]{$B$}--(0,-.21)
+(-1,-1.39)node[left]{$C$}--(.11,-1.39) (-1,-1.81)node[left]{$D$}--(.11,-1.81);
+\orgate0{-1.6}\xorarc0{-1.6}\oc{.58}0\oc{.59}{-1.6}
+\draw (1.1,0)circle(.1) (1.2,0)--(2.55,0) (1.2,-1.6)--(2.55,-1.6) (2.25,.29)--(2.62,.29)arc(90:-90:.29)--(2.25,-.29)--cycle
+(2.55,-1.6)--(2.55,.64) (2.55,1.68)--(2.55,2)node[above]{$V_{CC}$} (2.28,2)--(2.82,2) (2.55,0)--(3.8,0)node[right]{$Y_1$};
+\begin{scope}[shift={(2.55,.64)},rotate=90]\res00\end{scope}\node at (3.07,1.15){$R_L$};\dotat{(2.55,0)}
+\end{tikzpicture}}{根据左图写出逻辑函数表达式，并化简成最简与或表达式。\par $Y_1=$\blank{7.4}\par
+$R_L$ 的选取不能太小，若太小会造成\blank{4}。\par
+$R_L$ 的选取不能太大，若太大会造成\blank{4}。}
+\newpage
+\subq88 图中所示测试电路的电源电压为 5 V，TTL 门电路空载时输出高电平为 3.4 V，低电平为 0.2 V。在电路的输入端 $V_{I1}$ 加载理想激励，并通过电压表（内阻是 $100\koh$）观测另一输入端 $V_{I2}$ 和输出端 $V_O$ 的静态电压。请将测试数据表填写完整（电压表精确到毫伏级）。
+\newcommand{\rtab}{\renewcommand{\arraystretch}{1.47}\begin{tabular}{|*{4}{>{\centering\arraybackslash}p{1.92cm}|}}\hline
+$R_p$ ($\Omega$)&$V_{I1}$ (V)&$V_{I2}$ (V)&$V_O$ (V)\\\hline
+51&4&&\\\hline 51&0.3&&\\\hline 20k&4&&\\\hline 20k&0&&\\\hline\end{tabular}}
+\sidepair{\begin{tikzpicture}[wire,font=\small,scale=.94]
+\orgate{2.78}{.53}\xorarc{2.78}{.53}
+\draw (-.25,-.67)--(-.25,.74)--(2.89,.74) (1.96,.32)--(2.89,.32)
+(3.98,.53)--(4.76,.53)node[above]{$V_O$}
+(-.38,-.67)rectangle(-.12,-1.43) (-.25,-1.43)--(-.25,-1.94);
+\draw[->] (-.25,-1.65)--(-.84,-1.65)|-(-.38,-1.05);
+\node[above left,align=center] at (-.26,-.6){$R_p$\\$47\koh$};
+\dotat{(.78,.74)}\node[above] at (.78,.74){$V_{I2}$};
+\node[below right] at (1.93,.32){$V_{I1}$};
+\gnd{-.25}{-1.94}\meter{.78}{.74}{\mathrm V}\meter{1.96}{.32}{\sim}\meter{4.76}{.53}{\mathrm V}
+\end{tikzpicture}}{\centering\rtab}
+\room
+\subq94 若题 8 中为 CMOS 门电路，电源电压为 10 V（空载时输出高电平为 10 V，低电平为 0 V，输出内阻是 $100\,\Omega$），在输入端加载理想激励，并通过电压表（内阻是 $100\koh$）来观测输入、输出的静态电压。请将测试数据表填写完整。
+\fig{\rtab}
+\room
+% 三（10）与（11）原图模糊，暂按或非门及低有效同相三态门绘制，极性待核。
+\subq{10}4 如图所示的测量电路，图中为 TTL 门电路，电源电压为 5 V（空载时输出高电平为 3.4 V，低电平为 0.2 V）。在输入端 A 加载不同的方式见表，通过电压表来观测输入和输出的静态电压。请将测试数据表填写完整。
+\sidepair{\begin{tikzpicture}[wire,scale=.97,font=\small]
+\orgate{1.22}0 
+\oc{1.78}0
+\draw (-.86,.2)node[left]{$A$}--(1.33,.2) (0,.2)|-(2.47,1.16)
+(0,-.2)--(1.33,-.2) (2.47,.71)--(2.47,1.61)--(3.37,1.16)--cycle
+(2.68,1.29)--(2.91,1.29)--(2.795,1.07)--cycle
+(2.82,.78)circle(.1) (2.53,0)circle(.11) (2.64,0)--(2.82,0)--(2.82,.68) (3.37,1.16)--(4.31,1.16);
+\dotat{(0,.2)}\meter0{-.2}{V_1}\meter{4.31}{1.16}{V_2}
+\end{tikzpicture}}{\centering \renewcommand{\arraystretch}{1.75}
+\begin{tabular}{|c|*4{>{\centering\arraybackslash}p{1.6cm}|}}\hline
+$A$ 端&0.2 V 理想电压源&3.5 V 理想电压源&经 $20\,\Omega$ 接地&经 $10\koh$ 接地\\\hline $V_1$&&&&\\\hline $V_2$&&&&\\\hline
+\end{tabular}}
+\room
+\subq{11}4 若题 10 中为 CMOS 门电路，电源电压为 12 V（空载时输出高电平为 12 V，低电平为 0 V）。在输入端 A 加载不同的方式见表，通过电压表来观测输出的静态电压。请将测试数据表填写完整。
+\fig{\renewcommand{\arraystretch}{1.75}
+\begin{tabular}{|c|*4{>{\centering\arraybackslash}p{1.6cm}|}}\hline
+$A$ 端&0.2 V 理想电压源&3.5 V 理想电压源&经 $20\,\Omega$ 接地&经 $10\koh$ 接地\\\hline $V_1$&&&&\\\hline $V_2$&&&&\\\hline
+\end{tabular}}
+\newpage
+\partq{四}{设计}{26}
+
+\subq1{8} 若以 CMOS 工艺实现逻辑运算 $F$ 如图所示，其中输入、输出都以反相器为缓冲级，已知 $F=(ABE+BC+DE+B')'$。
+\fig{\begin{tikzpicture}[wire,scale=.86]
+\draw (0,-.6)rectangle(4.6,4.6) (1.7,-.35)rectangle(3.1,4.35);
+\foreach \y/\u/\v in {4/A/a,3/B/b,2/C/c,1/D/d,0/E/e}{
+\inv{.3}{\y}\draw (-.65,\y)node[left]{$\u$}--(.3,\y) (1.2,\y)--(1.7,\y)node[midway,above]{$\v$};}
+\node at (2.4,2){\Large ?};\inv{3.55}2
+\draw (3.1,2)--(3.55,2)node[midway,above]{$H$} (4.45,2)--(5.25,2)node[right]{$F$};
+\node[right] at (6.5,3){（1）\pt2 请写出图中的};
+\node[right] at (6.9,1.6){$H(A,B,C,D,E)=$\blank{3}};
+\end{tikzpicture}}
+\q2\pt6 请设计出 $H$ 的下拉部分的内部实现图，力求最简，使用的 MOS 管数量最少。
+\mos\room
+
+\subq2{6} 清华在 2021 年建成了第七教学楼，共有 4 间阶梯教室 700～703，每个教室装了 4 个烟感探头 $S_3\sim S_0$。需要你来帮忙设计实现一个火情监测平台，如图 1 所示。
+\par 图 1 中监测平台上拨码开关给出输入房间号和探头号，在平台的 5 位七段显示数码管上显示房间号、探头号，以及探头所监测到的烟雾浓度等级。目前根据拨码开关输入的高低电平，显示了 702 房间、3 号探头所探测到的烟雾浓度为 2 级。
+\par 每个七段显示数码管都自带显示译码电路，输入 4 位二进制代码时，可以显示 0～9。每个烟感探头和烟雾等级的显示电路的连接如图 2 所示。
+\fig{\begin{tikzpicture}[wire,font=\small,x=.9cm,y=.9cm]
+\draw (0,0)rectangle(9,3.56) (0,.68)--(9,.68) (4.82,.68)--(4.82,3.56) (6.77,.68)--(6.77,3.56);
+\foreach \x/\s in {2.4/房间号,5.8/探头号,7.86/烟雾等级}\node at (\x,3.18){\s};
+\newcommand{\digitbox}[2]{\begin{scope}[shift={(#1,1.8)}]
+\draw(-.64,-.91)rectangle(.64,.91);
+\foreach \k in {#2}{\ifcase\k\or\draw[line width=2.2pt](-.33,.69)--(.33,.69);\or\draw[line width=2.2pt](.37,.64)--(.37,.07);\or\draw[line width=2.2pt](.37,-.07)--(.37,-.64);\or\draw[line width=2.2pt](-.33,-.69)--(.33,-.69);\or\draw[line width=2.2pt](-.37,-.64)--(-.37,-.07);\or\draw[line width=2.2pt](-.37,.07)--(-.37,.64);\or\draw[line width=2.2pt](-.33,0)--(.33,0);\fi}
+\end{scope}}
+\digitbox{.92}{1,2,3}\digitbox{2.41}{1,2,3,4,5,6}\digitbox{3.9}{1,2,4,5,7}
+\digitbox{5.8}{1,2,3,4,7}\digitbox{7.87}{1,2,4,5,7}
+\node at (1.25,.32){拨码开关};
+\foreach \x/\h in {2.6/.12,3.06/.36,4.5/.12}{\draw(\x,.1)rectangle++(.28,.46);\fill(\x,\h)rectangle++(.28,.18);}
+\node at (3.92,.34){$\cdots$};
+\begin{scope}[shift={(.4,-.56)},scale=.81]
+\draw (0,0)--(4,0)node[above]{$V_{DD}$} (0,-1.95)--(4,-1.95);
+\gnd{2}{-1.95}
+\foreach \i in {0,...,7}{\draw (.22+.5*\i,0)--++(0,-.21)++(-.08,0)rectangle++(.16,-.39)
+(.22+.5*\i,-.6)--++(0,-.95)++(-.09,0)rectangle++(.18,-.23) (.22+.5*\i,-1.78)--++(0,-.17);
+\draw[line width=.32pt] (.22+.5*\i,-.65-.118*\i)--(4.65,-.65-.118*\i);
+\fill (.22+.5*\i,-.65-.118*\i)circle(1.5pt);}
+\end{scope}
+\node at (2.15,-2.56){拨码开关原理图};
+\foreach \i/\lab in {0/DP,1/g,2/f,3/e,4/d,5/c,6/b,7/a}{\begin{scope}[shift={(5+.48*\i,-1.2)}]
+\draw (0,.42)node[above,font=\scriptsize]{\lab}--(0,.14) (-.14,.14)--(0,-.14)--(.14,.14)--cycle (-.14,-.14)--(.14,-.14) (0,-.14)--(0,-.47);\end{scope}}
+\draw(8.36,-1.67)--(4.63,-1.67)--(4.63,-2);\gnd{4.63}{-2}
+\node at (6.8,-2.02){共阴极};\node at (6.8,-2.56){七段数码管原理图};
+\node at (4.45,-3.15){图 1};
+\draw(13.7,3.6)--(13.7,1.25) (13.7,.62)--(13.7,-.3);
+\node at (13.7,.94){数据总线};
+\foreach \y/\i/\j/\u in {3/700/0/-1.7,2/700/1/-1.22,.12/703/3/-.65}{
+\draw (11.55,\y)rectangle++(.65,.38) (11.55,\y+.38)arc(180:0:.325)
+(12.2,\y+.2)--(13.7,\y+.2);
+\fill (13.7,\y+.2)circle(1.35pt);
+\node[left] at (11.55,\y+.35){$S_{\i,\j}$};
+\draw (11.87,\y)--++(0,-.15)-|(9.85+.31*\j,\u)--(12.4,\u)node[above left,inner sep=0.6pt,font=\scriptsize]{$C_{\i,\j}$};}
+\node at (11.88,1.38){$\vdots$};
+\draw (13.7,3.2)--(15.2,3.2)--(15.2,2.72)node[above right]{$D_s$};
+\digitbox{15.2}{1,2,4,5,7}
+\node[draw,align=center,minimum width=1.4cm,minimum height=1.35cm] at (13.2,-1.17){监测\\控制};
+\draw (13.2,-1.94)--(13.2,-2.41)node[below,draw]{拨码开关};
+\node at (13.2,-3.35){图 2};
+\end{tikzpicture}}
+\q1\pt2 监测台上输入房间号的拨码开关至少有\gap 位。
+\q2\pt2 监测台上输入烟感探头号的拨码开关至少有\gap 位。
+\q3\pt2 如图 2 所示，所有烟感探头的数据线采用总线结构，数据总线有\gap 位。
+\newpage
+\subq3{12} $d_1d_0$ 和 $x_1x_0$ 都是 2 位无符号二进制数，进行运算 $Y=(d_1d_0)^{(x_1x_0)}$。请设计和实现电路对 $Y$ 进行判别，能否被 3 整除，能否被 4 整除。（备注：0 能被 3 整除，也能被 4 整除。）
+\q1\pt{6} 确定输入、输出变量，列出真值表，说明编码含义。
+\room
+\q2\pt{6} 基于 3 线－8 线译码器 74HC138（仅用一片），实现上述设计，可以附加必要的门电路，力求简洁。
+\room\mbox{}
+\end{document}
+

@@ -1,0 +1,221 @@
+% !TeX program = xelatex
+% UTF-8，XeLaTeX 单文件。图形均为 TikZ。
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=17.5mm,right=17.5mm,top=16mm,bottom=19mm,footskip=10mm]{geometry}
+\usepackage{graphicx,xeCJK,amsmath,amssymb,tikz,array}
+\IfFontExistsTF{SimSun}{\setCJKmainfont[BoldFont=SimHei]{SimSun}\setCJKsansfont{SimHei}}{\setCJKmainfont[BoldFont=FandolHei-Regular.otf]{FandolSong-Regular.otf}\setCJKsansfont{FandolHei-Regular.otf}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\linespread{1.19}
+% 将题干与对应图表留在一起，按剩余空间自动换页。
+\raggedbottom
+\newenvironment{questionblock}{\par\medskip\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{3pt}}{\par\end{minipage}\par}
+\newcommand{\blank}[1]{\underline{\hspace{#1cm}}}
+\newcommand{\yn}[2]{\par #1.\quad #2\hfill（\hspace{1.1cm}）}
+\newcommand{\q}[1]{\par\hangindent=2.1em （#1）}
+\newcommand{\pt}[1]{\mbox{\normalfont\normalsize\xeCJKsetup{CJKecglue={}}（#1分）}}
+\newcommand{\ns}{\,\mathrm{ns}}
+\newcommand{\koh}{\,\mathrm{k}\Omega}
+\newcommand{\uf}{\,\mu\mathrm F}
+\newcommand{\dotat}[1]{\fill #1 circle(1.35pt);}
+\newcommand{\fig}[1]{\par\smallskip\centerline{#1}\par\smallskip}
+\tikzset{wire/.style={line width=.65pt,>=latex,inner sep=2pt},block/.style={draw=black,line width=.78pt,minimum height=9mm,minimum width=16mm,align=center,font=\bfseries}}
+\pagestyle{plain} % 无页眉，页脚仅居中页码
+\newcommand{\note}[1]{\par{\small\textbf{校注}\quad #1\par}}
+\newcommand{\circnum}[1]{\tikz[baseline=-.55ex]\node[draw,circle,inner sep=1pt,font=\small]{#1};}
+\begin{document}
+\centerline{\bfseries\LARGE 2020}
+\centerline{期末试卷重排版\qquad\qquad 整理人：$\Delta$}
+\centerline{\textbf{严禁直接拿本卷原题或截图向老师提问。}请用自己的话描述疑问。}
+\par\medskip
+\textbf{一、判断}\quad\pt{10}\par
+正确的在括号内画 $\surd$，错误的画 $\times$。
+\yn{1}{施密特触发器中 $V_{T+}$ 一定大于 $V_{T-}$。}
+\yn{2}{边沿触发的 T 触发器不能直接用于流水线结构中插入触发器。}
+\yn{3}{D/A 转换器在实际应用中的转换精度受参考电压精度的影响。}
+\yn{4}{同步时序电路中触发器个数增加会直接导致工作频率降低。}
+\yn{5}{施密特触发器不能实现 0/1 数据的存储。}
+\par\bigskip\bigskip\textbf{二、填空}\quad\pt{26}
+\q{1}\pt{2} 5 位并联比较型的 A/D 转换器，若 $V_{\mathrm{REF}}$ 为 $10\,\mathrm V$，则理论上该转换器量化精度 $\Delta$ 为（\blank{3}）V（用分数表示）。
+\par\medskip\q{2}\pt{12} 现有一种 ROM 芯片 IC\_1，有 \textbf{4 条地址变量线，8 条数据 I/O 线}。该芯片的存储容量为 \mbox{\circnum{1}（\blank{2}）bits。}
+\par 若 4 片 IC\_1 仅进行位扩展，该系统有 \circnum{2}（\blank{1}）个地址，每个字有 \circnum{3}（\blank{1}）位。
+\par 若 4 片 IC\_1 仅进行字扩展，该系统有 \circnum{4}（\blank{1}）个地址，每个字有 \circnum{5}（\blank{1}）位。
+\par 使用 1 片 74HC138（教材 159 页（6 版）/175 页（5 版））和若干片 IC\_1 构成 16 位的存储系统，则该系统的最大存储容量为 \circnum{6}（\blank{2.5}）bits。
+\par\medskip\q{3}\pt{12} 请分析下面各图中是几进制计数器。\medskip
+\par\bigskip\centerline{\begin{tikzpicture}[x=.98cm,y=1.03cm,font=\footnotesize,line width=.55pt,inner sep=1pt]
+\foreach \off/\id/\chip in {0/a/74161,6/b/74160,12/c/74LS191}{
+\begin{scope}[shift={(\off,0)}]
+\draw (0,0) rectangle (3.45,2.1);
+\node at (1.76,1.04){\small\chip};
+\foreach \x/\n in {.85/3,1.44/2,2.03/1,2.62/0}{
+\node at (\x,1.87){$D_\n$};\node at (\x,.23){$Q_\n$};
+\draw (\x,2.1)--(\x,2.54) (\x,0)--(\x,-.32);}
+\draw (-.64,.55)--(0,.55) (0,.42)--(.17,.55)--(0,.68);
+\node[right] at (.16,.55){CLK};
+\node at (1.72,-1.64){\small (\id)};
+\end{scope}}
+\foreach \off in {0,6}{
+\begin{scope}[shift={(\off,0)}]
+\draw (-.68,1.62)node[left]{1}--(0,1.62) (-.34,1.62)|-(0,1.1);
+\dotat{(-.34,1.62)}
+\node[right] at (0,1.62){EP};\node[right] at (0,1.1){ET};
+\node[left] at (3.45,1.62){C};\node[left] at (3.45,1){LD};\node[left] at (3.45,.43){$R_D$};
+\draw (3.53,1)circle(.08) (3.53,.43)circle(.08);
+\end{scope}}
+\draw (-.69,2.97)node[left]{$M$}--(0,2.97) (0,2.76)--(.43,2.97)--(0,3.18)--cycle (.51,2.97)circle(.08) (.59,2.97)-|(2.03,2.1)
+(-.35,2.97)|-(2.62,2.54);
+\foreach \x in {.85,1.44}{\dotat{(\x,2.54)}}\dotat{(-.35,2.97)}
+\draw (3.45,1.62)--(3.82,1.62) (3.82,1.4)--(4.22,1.62)--(3.82,1.84)--cycle (4.3,1.62)circle(.08) (4.38,1.62)--(4.65,1.62)|-(3.61,1) (3.61,.43)--(4,.43)node[right]{1};
+\foreach \off in {6,12}{
+\begin{scope}[shift={(\off,0)}]
+\draw (.85,2.54)--(3.42,2.54)--(3.42,2.38) (3.22,2.38)--(3.62,2.38);
+\foreach \x in {1.44,2.03,2.62}{\dotat{(\x,2.54)}}
+\draw (2.9,-.66)--(3.29,-.66) arc(90:-90:.31)--(2.9,-1.28)--cycle (3.68,-.97)circle(.08);
+\end{scope}}
+\draw (9.45,1.62)--(9.93,1.62) (9.61,1)--(10,1)node[right]{1} (9.61,.43)--(10.3,.43)|-(9.76,-.97)
+(8.03,0)|-(8.9,-.78) (7.44,0)|-(8.9,-.97) (8.9,-1.16)--(8,-1.16)node[left]{$M$};
+\begin{scope}[shift={(12,0)}]
+\draw (-.64,1.62)node[left]{0}--(-.16,1.62) (-.08,1.62)circle(.08) (-.64,1.1)node[left]{$M$}--(0,1.1);
+\node[right] at (0,1.62){S};\node[right] at (0,1.1){$\mathrm{U}'/\mathrm{D}$};
+\node[left] at (3.45,1.29){LD};\node[left] at (3.45,.72){C/B};
+\draw (3.53,1.29)circle(.08) (3.61,1.29)--(4.32,1.29)|-(3.76,-.97) (3.45,.72)--(3.98,.72) (2.03,0)|-(2.9,-.82) (.85,0)|-(2.9,-1.12);
+\end{scope}
+\end{tikzpicture}}
+\foreach \letter in {a,b,c}{\par\medskip\letter.\quad $M=1$ 时为（\blank{4}），\qquad $M=0$ 时为（\blank{4}）。}
+\newpage
+\textbf{三、}分析电路。\quad\pt{20}\par\bigskip
+% 或门以输出端为原点，第三个参数指定方向。
+\newcommand{\orgate}[3]{\begin{scope}[shift={(#1,#2)},xscale=#3]
+\draw[fill=white] (0,0) .. controls (-.25,.31) and (-.54,.34) .. (-.84,.34)
+ .. controls (-.66,.14) and (-.66,-.14) .. (-.84,-.34)
+ .. controls (-.54,-.34) and (-.25,-.31) .. (0,0);
+\end{scope}}
+\centerline{\begin{tikzpicture}[x=.97cm,y=1cm,line width=.65pt,font=\small,inner sep=2pt]
+\draw (0,3.62)node[left]{$A$}--(16.3,3.62)--(16.3,-1.92)--(14.4,-1.92)
+(0,0)node[above]{CLK}--(12.5,0)--(12.5,1.45)--(13,1.45);
+\foreach \x/\i in {3/0,8/1,13/2}{
+\begin{scope}[shift={(\x,0)}]
+\draw (0,.62)rectangle(1.47,2.85) (0,1.3)--(.22,1.45)--(0,1.6);
+\node[above] at (.735,2.85){$\mathrm{FF}_{\i}$};
+\node[right] at (0,2.42){1D};\node[right] at (.24,1.45){C1};
+\draw (1.47,2.57)--(1.92,2.57) (1.57,.98)circle(.1)--++(0,0) (1.67,.98)--(2.32,.98);
+\node[above right] at (1.97,2.57){$Q_{\i}$};
+\node[above] at (2.05,.98){$Q_{\i}'$};
+\end{scope}}
+\foreach \x in {3,8}{
+\draw (\x,1.45)--++(-.5,0)--++(0,-1.45);
+\dotat{(\x-.5,0)}\dotat{(\x+1.92,2.57)}
+\draw (\x+1.92,2.57)--++(1.9,0) (\x+4.48,2.42)--++(.52,0);
+\orgate{\x+4.48}{2.42}{1}}
+\draw (4.92,2.57)|-(15,4.87) (9.92,2.57)|-(15,4.57) (15.68,4.72)--(16.15,4.72)node[right]{$Y$};
+\orgate{15.68}{4.72}{1}
+\draw (.86,3.62)|-(1.56,2.57) (.86,-.92)|-(1.56,2.27)
+(1.56,2.08)--(2.05,2.08)arc(-90:90:.34)--(1.56,2.76)--cycle (2.39,2.42)--(3,2.42);
+\dotat{(.86,3.62)}
+\draw (5.32,.98)|-(4.1,-.77) (3.42,-.92)--(.86,-.92)
+(10.32,.98)|-(9.1,-.77) (8.42,-.92)--(6.24,-.92)|-(6.8,2.27)
+(10.83,3.62)|-(9.1,-1.07)
+(15.32,.98)--(15.32,-.38)--(11.27,-.38)|-(11.8,2.27)
+(14.92,2.57)--(15.8,2.57)|-(14.4,-1.62)
+(13.72,-1.77)--(4.84,-1.77)|-(4.1,-1.07);
+\dotat{(10.83,3.62)}
+\newcommand{\leftxor}[2]{%
+  \orgate{#1}{#2}{-1}%
+  \begin{scope}[shift={(#1,#2)}]
+    \draw (1,.34) .. controls (.82,.14) and (.82,-.14) .. (1,-.34);
+  \end{scope}}
+\leftxor{3.42}{-.92}\orgate{8.42}{-.92}{-1}\leftxor{13.72}{-1.77}
+\end{tikzpicture}}
+\q{1}\pt{2} 该电路是 \textbf{Moore 型}还是 \textbf{Mealy 型}？\quad\blank{4}
+\q{2}\pt{4} 请写出（每个表达式都整理成最简“与或”表达式）
+\par\quad 状态方程组\hspace{7cm}输出方程
+\vfill
+\q{3}\pt{8} 填写该电路的状态转换表。\par\medskip
+\centerline{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw (0,0)rectangle(16.2,4) (0,1)--(16.2,1) (0,2)--(16.2,2);
+\foreach \i/\v in {0/000,1/001,2/010,3/011,4/100,5/101,6/110,7/111}{
+\draw (3.4+1.6*\i,0)--++(0,4);
+\node at (4.2+1.6*\i,3){\v};}
+\draw (0,2.79)--(3.4,2) (1.16,4)--(3.4,2.65);
+\node at (2.62,3.75){$Q_2Q_1Q_0$};
+\node at (1.17,3.08){$Q_2^*Q_1^*Q_0^*/Y$};
+\node at (.68,2.29){$A$};\node at (1.7,1.5){0};\node at (1.7,.5){1};
+\end{tikzpicture}}
+\par\medskip\q{4}\pt{6} 已知图中所有门电路的 $t_{PD}=3\ns$，$t_{CD}=2\ns$。\\
+触发器的 $t_{PCQ}=12\ns$，$t_{CCQ}=6\ns$，$t_{\mathrm{setup}}=8\ns$，$t_{\mathrm{hold}}=5\ns$。
+\par 为了保证电路中的触发器可靠正常工作，试分析 $A$ 信号应该满足的动态时间参数：
+\[
+t_{\mathrm{setup}}\geq(\hspace{2.4cm})\ns,\qquad t_{\mathrm{hold}}\geq(\hspace{2.4cm})\ns.
+\]
+试分析该电路的时钟信号 Clk 的最小周期为：\quad $T_{\mathrm{Clk(min)}}=(\hspace{2.6cm})\ns$。
+\vspace{1cm}
+\newpage
+\textbf{四、}有组合电路的信号流图如下，电路中各个模块的传输延迟时间如图中标注所示。\quad\pt{18}
+\newcommand{\flow}{\par\bigskip\centerline{\begin{tikzpicture}[>=latex,line width=.7pt,x=3.31cm,y=3.54cm]
+\foreach \id/\x/\y/\t in {A/0/2/20,B/1/2/20,C/2/2/30,K/3/2/20,D/0/1/20,E/1/1/50,F/2/1/20,M/3/1/30,G/1/0/20,H/2/0/20,J/3/0/30}{
+\node[draw,minimum width=1.58cm,minimum height=1.13cm,align=center,inner sep=1pt] (\id) at (\x,\y){\textbf{\id}\\[-2pt]\small $\t\ns$};}
+\foreach \a/\b in {A/B,B/C,C/K,A/D,B/E,C/F,K/M,D/E,E/F,F/M,E/G,F/H,M/J,G/H,H/J}{\draw[->] (\a)--(\b);}
+\draw[->] (D.south)--(0,.115)--([yshift=4.071mm]G.west);
+\draw[->] (-.75,2)node[left]{In0}--(A);
+\draw[->] (-.75,-.115)node[left]{In1}--([yshift=-4.071mm]G.west);
+\foreach \a/\y/\n in {K/2/0,M/1/1,J/0/2}{\draw[->] (\a)--(3.75,\y)node[right]{Out\n};}
+\end{tikzpicture}}}
+\flow
+\q{1}\pt{4} 未进行流水线设计，上图中电路的 Throughput $=(\hspace{2.7cm})\,\mathrm{ns}^{-1}$，\par 对应的 Latency $=(\hspace{2.7cm})\ns$。
+\q{2}\pt{2} 若进行流水线设计，该电路中（\blank{2}）模块将是整个电路吞吐率 Throughput 的瓶颈。
+\q{3}\pt{6} 为了\textbf{获得最大吞吐率}，在上图中\textbf{用画线的方式画出各级流水线，标明各级的标号}\circnum{1}\circnum{2}\circnum{3}$\ldots$。
+\par 共有（\blank{1.5}）级流水线，对应的吞吐率 Throughput $=(\hspace{2.5cm})\,\mathrm{ns}^{-1}$，\par 对应的 Latency $=(\hspace{2.5cm})\ns$。
+\vfill
+\q{4}\pt{6} 对该电路重新进行流水线设计，目标是\textbf{获得 Throughput 不小于 $\boldsymbol{1/70\,\mathrm{ns}^{-1}}$，且所插入的触发器个数最少}。用画线的方式画出各级流水线，标明各级的标号\circnum{1}\circnum{2}\circnum{3}$\ldots$。
+\flow
+\par 在你的设计下对应的 Latency $=(\hspace{2.4cm})\ns$，所插入的触发器个数是（\blank{1.8}）。
+\newpage
+\setlength{\parskip}{2pt}
+\linespread{1.10}\selectfont
+\textbf{五、}设计一个串行数据检测器，实时判别已经输入的二进制数能否被 8 整除，\textbf{画出你所设计的状态转换图}。\quad\pt{8}
+\par\textbf{说明}\quad 1.\quad 该数据检测器有一位输入，二进制数据串行依次\textbf{从左到右，从最高位顺序输入}。
+\par 2.\quad 该数据检测器用一个灯的亮灭作为输出。初始时，灯亮。随着二进制数从最高位依次输入，每输入一位二进制数，灯会实时地根据已经输入的二进制数能否被 8 整除亮灭（灯亮表示截止目前已经输入的二进制数能被 8 整除；灯灭表示截止目前已经输入的二进制数不能被 8 整除）。
+\par\textbf{要求}\quad 请用同步时序电路中的 Moore 型 FSM 设计该检测器：简述你的设计思路；画出你所设计的状态转换图，并说明每个状态的含义，以及状态间转换的条件。
+\quad\textbf{注：请用最少的状态数。}
+\par\smallskip{\small 设计思路与状态含义\hspace{5cm}状态转换图}
+\par\vspace{3.65cm}
+\par\medskip\textbf{六、}分析下面的电路图。\quad\pt{18}\par\medskip
+\noindent\begin{minipage}{.41\linewidth}\centering\begin{tikzpicture}[scale=.54,line width=.65pt,font=\footnotesize]
+\foreach \x in {0,6,9}{
+\begin{scope}[shift={(\x,0)}]
+\draw (0,-.72)--(1.38,0)--(0,.72)--cycle (1.49,0)circle(.11);
+\end{scope}}
+\draw (1.6,0)--(2.23,0)--(2.36,.2)--(2.62,-.2)--(2.88,.2)--(3.14,-.2)--(3.4,.2)--(3.66,-.2)--(3.79,0)--(6,0);
+\node at (3,.53){$R$};
+\draw (4.7,0)--(4.7,-.68) (4.28,-.68)--(5.12,-.68) (4.28,-.84)--(5.12,-.84) (4.7,-.84)--(4.7,-1.7) (4.37,-1.7)--(5.03,-1.7) (4.48,-1.82)--(4.92,-1.82) (4.6,-1.94)--(4.8,-1.94);
+\dotat{(4.7,0)}\node[above right] at (4.7,0){$V_C$};\node at (3.92,-.75){$C$};
+\draw (6.14,-.26)--(6.46,-.26)--(6.46,.26)--(6.78,.26) (6.28,-.26)--(6.28,.26)--(6.46,.26)
+(7.6,0)--(9,0) (10.6,0)--(11,0)--(11,1.08)--(-.48,1.08)|-(0,0);
+\dotat{(11,0)}\node[below] at (11,0){$V_o$};
+\end{tikzpicture}\end{minipage}\hfill\begin{minipage}{.57\linewidth}图中的反相器和施密特触发器都采用 CMOS 工艺，输出高低电平时的内阻是 $1000\,\Omega$，电源电压为 10 伏。反相器的 $t_{PD}=9\ns$，$t_{CD}=3\ns$，施密特触发器的 $t_{PD}=3\ns$，$t_{CD}=1\ns$。
+\end{minipage}\par 施密特触发器 $V_{T+}=8\,\mathrm V$，$V_{T-}=4\,\mathrm V$，图中 $R=3\,\mathrm{k}\Omega$，$C=0.2\,\mu\mathrm F$。
+\note{延迟参数的下标在原图中较模糊，参照第三题记为 $PD$、$CD$。}
+\q{1}\pt{2} 上电后，该电路能否稳定在某一个静态工作点？
+\quad\blank{3}
+\q{2}\pt{2} 该电路采用的是正反馈还是负反馈？
+\quad\blank{3}
+\q{3}\pt{6} 分析电路从电容上无电荷，上电后到稳定工作的过程，画出分析过程中 $V_C$、$V_o$ 的电压波形，并标出关键电压值。
+\par\medskip\centerline{\begin{tikzpicture}[>=latex]
+\foreach \y/\v in {0/o,1.85/C}{
+\draw[->] (0,\y)--(15.3,\y)node[right]{$t$};
+\draw[->] (0,\y)--++(0,1.5)node[left]{$V_{\v}$};}
+\end{tikzpicture}}
+\q{4}\pt{6} 请根据分析，计算电路稳定工作后，$V_o$ 的时间参数，$T_{\mathrm{clk}}=$？占空比 $q=$？
+\vfill
+\q{5}\pt{2} 在上述电路的基础上稍加修改，实现对输出占空比的调节。画出你修改后的电路图。
+\vspace*{2.25cm}
+% 附原卷，按原始页序整页引入。
+\clearpage
+\newcommand{\scanpage}[1]{%
+  \noindent\makebox[\linewidth][c]{\includegraphics[page=#1,width=\linewidth,height=.96\textheight,keepaspectratio]{2020-original.pdf}}\par}
+\scanpage{1}\clearpage
+\scanpage{2}\clearpage
+\scanpage{3}\clearpage
+\scanpage{4}\clearpage
+\scanpage{5}
+\end{document}
